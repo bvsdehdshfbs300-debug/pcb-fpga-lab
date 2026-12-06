@@ -1,0 +1,58 @@
+{
+  "editor": "4.1.126",
+  "project": "FPGA-Lab-A",
+  "projectUuid": "b77717862ee776478e94e2b70d72a59619e456c352d0eb15939914e79fa2797c",
+  "pcbUuid": "414cdd9e0c494ece",
+  "pageUuid": "219b349e2700daf0",
+  "pcb": "PCB1",
+  "schematic": "Schematic1",
+  "page": "P1",
+  "board": "Board1",
+  "source_project": "FPGA-Lab-A.eprj3",
+  "project_source_sha256": {
+    "FPGA-Lab-A.eprj3": "293360d7379580b9350a28aadbbd4745ae4398935a7493b91f76030610c2b321",
+    "pcb/PCB1.epcb2": "c7d33b292f9d4f04b318293e6c883c642187294b85422e84cab388cef1c5b612",
+    "sch/Schematic1/P1.esch2": "0d6d85e5049ac9afb490ae4883ee3b33d1efab384e7a9e8e68b5538f052bd742",
+    "sch/Schematic1/Schematic1.ecfg": "822872241eb00e46bd2c10b39b0e4b8092c3ab80dba0337175cb021407d3a7ad"
+  },
+  "method": {
+    "pcb": "dmt_EditorControl.zoomToAllPrimitives / getCurrentRenderedAreaImage",
+    "schematic": "sch_ManufactureData.getPngFile"
+  },
+  "canvases": {
+    "eda-pcb.png": {
+      "bounds": {
+        "left": -113.14354749363503,
+        "right": 3020.485199912305,
+        "bottom": -379.6234261301271,
+        "top": 2204.602878548798
+      },
+      "type": "image/png",
+      "doc": "PCB1",
+      "uuid": "414cdd9e0c494ece",
+      "size": 94032,
+      "sha256": "f4533ee934859f463e23214945dbfa64072d0f727774ec35d5f88b2ab7e7b5a1",
+      "dimensions": [
+        924,
+        762
+      ]
+    },
+    "eda-schematic.png": {
+      "bounds": {
+        "left": 61.5,
+        "right": 1177.5423278808594,
+        "bottom": 227.7596047779541,
+        "top": 1112.7403952220457
+      },
+      "type": "image/png",
+      "doc": "P1",
+      "uuid": "219b349e2700daf0",
+      "size": 245237,
+      "sha256": "519ff85c0dd90a35128952b40c48c4cc67d2254f6385b2ed89480e68b159e3d7",
+      "dimensions": [
+        2400,
+        1587
+      ]
+    }
+  }
+}
