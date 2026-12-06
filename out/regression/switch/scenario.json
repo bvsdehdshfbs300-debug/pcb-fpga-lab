@@ -1,0 +1,61 @@
+{
+  "title": "拨码真值表",
+  "events": [
+    {
+      "inputs": {
+        "sw_i": 1
+      },
+      "cycles": 1
+    },
+    {
+      "inputs": {
+        "key_i": 1
+      },
+      "cycles": 1
+    },
+    {
+      "inputs": {
+        "sw_i": 0
+      },
+      "cycles": 1
+    },
+    {
+      "inputs": {
+        "key_i": 0
+      },
+      "cycles": 1
+    }
+  ],
+  "assertions": [
+    {
+      "tick": 0,
+      "values": {
+        "led_o": 0
+      }
+    },
+    {
+      "tick": 2,
+      "values": {
+        "led_o": 1
+      }
+    },
+    {
+      "tick": 4,
+      "values": {
+        "led_o": 0
+      }
+    },
+    {
+      "tick": 6,
+      "values": {
+        "led_o": 1
+      }
+    },
+    {
+      "tick": 8,
+      "values": {
+        "led_o": 0
+      }
+    }
+  ]
+}

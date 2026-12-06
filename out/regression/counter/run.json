@@ -1,0 +1,78 @@
+{
+  "format_version": 1,
+  "run_id": "2a4671c65b274b5592102c27a2fc0dd2",
+  "design": "counter",
+  "board_hash": "",
+  "bindings_hash": "",
+  "rtl_hash": "a56786ff8b1dab257e04ec0accbf6d56eb04465166da1b1421f91c9f7e661384",
+  "engine": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+  "backend": "windows-x86_64",
+  "seed": 0,
+  "time_unit": "1ns",
+  "period_ticks": 2,
+  "tick": 32,
+  "result_type": "live",
+  "trace_sha256": "bbf52beb317940e6a972787fc8c8f1d73d8ce048508e16226fce14264c69aa9b",
+  "events": [
+    {
+      "seq": 1,
+      "tick": 1,
+      "inputs": {
+        "key_i": 1
+      },
+      "cycles": 1
+    },
+    {
+      "seq": 2,
+      "tick": 3,
+      "inputs": {
+        "key_i": 0
+      },
+      "cycles": 1
+    },
+    {
+      "seq": 3,
+      "tick": 5,
+      "inputs": {
+        "key_i": 1
+      },
+      "cycles": 1
+    },
+    {
+      "seq": 4,
+      "tick": 7,
+      "inputs": {
+        "key_i": 0
+      },
+      "cycles": 1
+    },
+    {
+      "seq": 5,
+      "tick": 9,
+      "inputs": {
+        "key_i": 1
+      },
+      "cycles": 3
+    },
+    {
+      "seq": 6,
+      "tick": 15,
+      "inputs": {},
+      "cycles": 1
+    },
+    {
+      "seq": 7,
+      "tick": 17,
+      "inputs": {},
+      "cycles": 4
+    },
+    {
+      "seq": 8,
+      "tick": 25,
+      "inputs": {
+        "key_i": 0
+      },
+      "cycles": 4
+    }
+  ]
+}

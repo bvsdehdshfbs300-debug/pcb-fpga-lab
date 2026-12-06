@@ -1,0 +1,34 @@
+{
+  "format_version": 1,
+  "run_id": "8eb7e5a4d16b408a99e3d8a2384e29bf",
+  "design": "logic",
+  "board_hash": "",
+  "bindings_hash": "",
+  "rtl_hash": "7e53631cae7597db1b40ce37fff134b65c81dbedd9ff2ed9ce95f0f940dbf670",
+  "engine": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+  "backend": "windows-x86_64",
+  "seed": 0,
+  "time_unit": "1ns",
+  "period_ticks": 2,
+  "tick": 6,
+  "result_type": "live",
+  "trace_sha256": "7aedbce5be17fe1f905bcf66e5faccc82e993efbca941dba0be225140f86eb3f",
+  "events": [
+    {
+      "seq": 1,
+      "tick": 1,
+      "inputs": {
+        "key_i": 1
+      },
+      "cycles": 2
+    },
+    {
+      "seq": 2,
+      "tick": 5,
+      "inputs": {
+        "key_i": 0
+      },
+      "cycles": 1
+    }
+  ]
+}

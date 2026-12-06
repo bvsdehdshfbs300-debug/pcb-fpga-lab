@@ -1,0 +1,43 @@
+$version PCB FPGA Lab Verilator sampled trace $end
+$timescale 1ns $end
+$scope module top $end
+$var wire 1 ! clk_i $end
+$var wire 1 " rst_i $end
+$var wire 1 # key_i $end
+$var wire 1 $ sw_i $end
+$var wire 1 % led_o $end
+$var wire 1 & spare_o $end
+$var wire 7 ' seg_o $end
+$var wire 1 ( digit_o $end
+$var wire 4 ) count_o $end
+$var wire 1 * stable_o $end
+$upscope $end
+$enddefinitions $end
+#0
+0!
+0"
+0#
+0$
+0%
+0&
+b0000000 '
+0(
+b0000 )
+0*
+#1
+1#
+1%
+1*
+#2
+1!
+#3
+0!
+#4
+1!
+#5
+0!
+0#
+0%
+0*
+#6
+1!

@@ -1,0 +1,50 @@
+{
+  "format_version": 1,
+  "run_id": "28576c10da154500b6bc693d968ff82f",
+  "design": "switch",
+  "board_hash": "",
+  "bindings_hash": "",
+  "rtl_hash": "0dbd53d8878f38e6f5dd3e748a4de879fcb39a8d2c6e537f144b976a22e4e3c3",
+  "engine": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+  "backend": "windows-x86_64",
+  "seed": 0,
+  "time_unit": "1ns",
+  "period_ticks": 2,
+  "tick": 8,
+  "result_type": "live",
+  "trace_sha256": "84612bc03a1217061aea4d124480882963748a38f340eaff72e049dab3a1d4dc",
+  "events": [
+    {
+      "seq": 1,
+      "tick": 1,
+      "inputs": {
+        "sw_i": 1
+      },
+      "cycles": 1
+    },
+    {
+      "seq": 2,
+      "tick": 3,
+      "inputs": {
+        "key_i": 1
+      },
+      "cycles": 1
+    },
+    {
+      "seq": 3,
+      "tick": 5,
+      "inputs": {
+        "sw_i": 0
+      },
+      "cycles": 1
+    },
+    {
+      "seq": 4,
+      "tick": 7,
+      "inputs": {
+        "key_i": 0
+      },
+      "cycles": 1
+    }
+  ]
+}

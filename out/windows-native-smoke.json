@@ -1,0 +1,24 @@
+{
+  "path": "C:/Windows",
+  "allow_wsl": false,
+  "results": [
+    {
+      "design": "logic",
+      "backend": "windows-x86_64",
+      "rtl_hash": "7e53631cae7597db1b40ce37fff134b65c81dbedd9ff2ed9ce95f0f940dbf670",
+      "trace_sha256": "7aedbce5be17fe1f905bcf66e5faccc82e993efbca941dba0be225140f86eb3f"
+    },
+    {
+      "design": "switch",
+      "backend": "windows-x86_64",
+      "rtl_hash": "0dbd53d8878f38e6f5dd3e748a4de879fcb39a8d2c6e537f144b976a22e4e3c3",
+      "trace_sha256": "84612bc03a1217061aea4d124480882963748a38f340eaff72e049dab3a1d4dc"
+    },
+    {
+      "design": "counter",
+      "backend": "windows-x86_64",
+      "rtl_hash": "a56786ff8b1dab257e04ec0accbf6d56eb04465166da1b1421f91c9f7e661384",
+      "trace_sha256": "bbf52beb317940e6a972787fc8c8f1d73d8ce048508e16226fce14264c69aa9b"
+    }
+  ]
+}

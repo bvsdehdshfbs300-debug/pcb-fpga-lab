@@ -1,0 +1,194 @@
+{
+  "logic": {
+    "title": "按键点灯",
+    "events": [
+      {
+        "inputs": {
+          "key_i": 1
+        },
+        "cycles": 2
+      },
+      {
+        "inputs": {
+          "key_i": 0
+        },
+        "cycles": 1
+      }
+    ],
+    "assertions": [
+      {
+        "tick": 0,
+        "values": {
+          "led_o": 0
+        }
+      },
+      {
+        "tick": 1,
+        "values": {
+          "led_o": 1
+        }
+      },
+      {
+        "tick": 6,
+        "values": {
+          "led_o": 0,
+          "spare_o": 0
+        }
+      }
+    ]
+  },
+  "switch": {
+    "title": "拨码真值表",
+    "events": [
+      {
+        "inputs": {
+          "sw_i": 1
+        },
+        "cycles": 1
+      },
+      {
+        "inputs": {
+          "key_i": 1
+        },
+        "cycles": 1
+      },
+      {
+        "inputs": {
+          "sw_i": 0
+        },
+        "cycles": 1
+      },
+      {
+        "inputs": {
+          "key_i": 0
+        },
+        "cycles": 1
+      }
+    ],
+    "assertions": [
+      {
+        "tick": 0,
+        "values": {
+          "led_o": 0
+        }
+      },
+      {
+        "tick": 2,
+        "values": {
+          "led_o": 1
+        }
+      },
+      {
+        "tick": 4,
+        "values": {
+          "led_o": 0
+        }
+      },
+      {
+        "tick": 6,
+        "values": {
+          "led_o": 1
+        }
+      },
+      {
+        "tick": 8,
+        "values": {
+          "led_o": 0
+        }
+      }
+    ]
+  },
+  "counter": {
+    "title": "抖动只触发一次计数",
+    "events": [
+      {
+        "inputs": {
+          "key_i": 1
+        },
+        "cycles": 1
+      },
+      {
+        "inputs": {
+          "key_i": 0
+        },
+        "cycles": 1
+      },
+      {
+        "inputs": {
+          "key_i": 1
+        },
+        "cycles": 1
+      },
+      {
+        "inputs": {
+          "key_i": 0
+        },
+        "cycles": 1
+      },
+      {
+        "inputs": {
+          "key_i": 1
+        },
+        "cycles": 3
+      },
+      {
+        "inputs": {},
+        "cycles": 1
+      },
+      {
+        "inputs": {},
+        "cycles": 4
+      },
+      {
+        "inputs": {
+          "key_i": 0
+        },
+        "cycles": 4
+      }
+    ],
+    "assertions": [
+      {
+        "tick": 0,
+        "values": {
+          "count_o": 0,
+          "seg_o": 63,
+          "digit_o": 1
+        }
+      },
+      {
+        "tick": 14,
+        "values": {
+          "count_o": 0,
+          "stable_o": 0
+        }
+      },
+      {
+        "tick": 15,
+        "values": {
+          "count_o": 0
+        }
+      },
+      {
+        "tick": 16,
+        "values": {
+          "count_o": 1,
+          "seg_o": 6,
+          "stable_o": 1
+        }
+      },
+      {
+        "tick": 24,
+        "values": {
+          "count_o": 1
+        }
+      },
+      {
+        "tick": 32,
+        "values": {
+          "count_o": 1,
+          "stable_o": 0
+        }
+      }
+    ]
+  }
+}

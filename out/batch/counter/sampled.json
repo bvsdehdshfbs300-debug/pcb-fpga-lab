@@ -1,0 +1,502 @@
+{
+  "result_type": "batch",
+  "time_unit": "1ns",
+  "encoding": "four-state",
+  "frames": [
+    {
+      "tick": 0,
+      "values": {
+        "clk_i": 0,
+        "rst_i": 0,
+        "key_i": 0,
+        "sw_i": 0,
+        "led_o": 0,
+        "spare_o": 0,
+        "seg_o": 63,
+        "digit_o": 1,
+        "count_o": 0,
+        "stable_o": 0
+      }
+    },
+    {
+      "tick": 1,
+      "values": {
+        "clk_i": 0,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 0,
+        "led_o": 0,
+        "spare_o": 0,
+        "seg_o": 63,
+        "digit_o": 1,
+        "count_o": 0,
+        "stable_o": 0
+      }
+    },
+    {
+      "tick": 2,
+      "values": {
+        "clk_i": 1,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 0,
+        "led_o": 0,
+        "spare_o": 0,
+        "seg_o": 63,
+        "digit_o": 1,
+        "count_o": 0,
+        "stable_o": 0
+      }
+    },
+    {
+      "tick": 3,
+      "values": {
+        "clk_i": 0,
+        "rst_i": 0,
+        "key_i": 0,
+        "sw_i": 0,
+        "led_o": 0,
+        "spare_o": 0,
+        "seg_o": 63,
+        "digit_o": 1,
+        "count_o": 0,
+        "stable_o": 0
+      }
+    },
+    {
+      "tick": 4,
+      "values": {
+        "clk_i": 1,
+        "rst_i": 0,
+        "key_i": 0,
+        "sw_i": 0,
+        "led_o": 0,
+        "spare_o": 0,
+        "seg_o": 63,
+        "digit_o": 1,
+        "count_o": 0,
+        "stable_o": 0
+      }
+    },
+    {
+      "tick": 5,
+      "values": {
+        "clk_i": 0,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 0,
+        "led_o": 0,
+        "spare_o": 0,
+        "seg_o": 63,
+        "digit_o": 1,
+        "count_o": 0,
+        "stable_o": 0
+      }
+    },
+    {
+      "tick": 6,
+      "values": {
+        "clk_i": 1,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 0,
+        "led_o": 0,
+        "spare_o": 0,
+        "seg_o": 63,
+        "digit_o": 1,
+        "count_o": 0,
+        "stable_o": 0
+      }
+    },
+    {
+      "tick": 7,
+      "values": {
+        "clk_i": 0,
+        "rst_i": 0,
+        "key_i": 0,
+        "sw_i": 0,
+        "led_o": 0,
+        "spare_o": 0,
+        "seg_o": 63,
+        "digit_o": 1,
+        "count_o": 0,
+        "stable_o": 0
+      }
+    },
+    {
+      "tick": 8,
+      "values": {
+        "clk_i": 1,
+        "rst_i": 0,
+        "key_i": 0,
+        "sw_i": 0,
+        "led_o": 0,
+        "spare_o": 0,
+        "seg_o": 63,
+        "digit_o": 1,
+        "count_o": 0,
+        "stable_o": 0
+      }
+    },
+    {
+      "tick": 9,
+      "values": {
+        "clk_i": 0,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 0,
+        "led_o": 0,
+        "spare_o": 0,
+        "seg_o": 63,
+        "digit_o": 1,
+        "count_o": 0,
+        "stable_o": 0
+      }
+    },
+    {
+      "tick": 10,
+      "values": {
+        "clk_i": 1,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 0,
+        "led_o": 0,
+        "spare_o": 0,
+        "seg_o": 63,
+        "digit_o": 1,
+        "count_o": 0,
+        "stable_o": 0
+      }
+    },
+    {
+      "tick": 11,
+      "values": {
+        "clk_i": 0,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 0,
+        "led_o": 0,
+        "spare_o": 0,
+        "seg_o": 63,
+        "digit_o": 1,
+        "count_o": 0,
+        "stable_o": 0
+      }
+    },
+    {
+      "tick": 12,
+      "values": {
+        "clk_i": 1,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 0,
+        "led_o": 0,
+        "spare_o": 0,
+        "seg_o": 63,
+        "digit_o": 1,
+        "count_o": 0,
+        "stable_o": 0
+      }
+    },
+    {
+      "tick": 13,
+      "values": {
+        "clk_i": 0,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 0,
+        "led_o": 0,
+        "spare_o": 0,
+        "seg_o": 63,
+        "digit_o": 1,
+        "count_o": 0,
+        "stable_o": 0
+      }
+    },
+    {
+      "tick": 14,
+      "values": {
+        "clk_i": 1,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 0,
+        "led_o": 0,
+        "spare_o": 0,
+        "seg_o": 63,
+        "digit_o": 1,
+        "count_o": 0,
+        "stable_o": 0
+      }
+    },
+    {
+      "tick": 15,
+      "values": {
+        "clk_i": 0,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 0,
+        "led_o": 0,
+        "spare_o": 0,
+        "seg_o": 63,
+        "digit_o": 1,
+        "count_o": 0,
+        "stable_o": 0
+      }
+    },
+    {
+      "tick": 16,
+      "values": {
+        "clk_i": 1,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 0,
+        "led_o": 1,
+        "spare_o": 0,
+        "seg_o": 6,
+        "digit_o": 1,
+        "count_o": 1,
+        "stable_o": 1
+      }
+    },
+    {
+      "tick": 17,
+      "values": {
+        "clk_i": 0,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 0,
+        "led_o": 1,
+        "spare_o": 0,
+        "seg_o": 6,
+        "digit_o": 1,
+        "count_o": 1,
+        "stable_o": 1
+      }
+    },
+    {
+      "tick": 18,
+      "values": {
+        "clk_i": 1,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 0,
+        "led_o": 1,
+        "spare_o": 0,
+        "seg_o": 6,
+        "digit_o": 1,
+        "count_o": 1,
+        "stable_o": 1
+      }
+    },
+    {
+      "tick": 19,
+      "values": {
+        "clk_i": 0,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 0,
+        "led_o": 1,
+        "spare_o": 0,
+        "seg_o": 6,
+        "digit_o": 1,
+        "count_o": 1,
+        "stable_o": 1
+      }
+    },
+    {
+      "tick": 20,
+      "values": {
+        "clk_i": 1,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 0,
+        "led_o": 1,
+        "spare_o": 0,
+        "seg_o": 6,
+        "digit_o": 1,
+        "count_o": 1,
+        "stable_o": 1
+      }
+    },
+    {
+      "tick": 21,
+      "values": {
+        "clk_i": 0,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 0,
+        "led_o": 1,
+        "spare_o": 0,
+        "seg_o": 6,
+        "digit_o": 1,
+        "count_o": 1,
+        "stable_o": 1
+      }
+    },
+    {
+      "tick": 22,
+      "values": {
+        "clk_i": 1,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 0,
+        "led_o": 1,
+        "spare_o": 0,
+        "seg_o": 6,
+        "digit_o": 1,
+        "count_o": 1,
+        "stable_o": 1
+      }
+    },
+    {
+      "tick": 23,
+      "values": {
+        "clk_i": 0,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 0,
+        "led_o": 1,
+        "spare_o": 0,
+        "seg_o": 6,
+        "digit_o": 1,
+        "count_o": 1,
+        "stable_o": 1
+      }
+    },
+    {
+      "tick": 24,
+      "values": {
+        "clk_i": 1,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 0,
+        "led_o": 1,
+        "spare_o": 0,
+        "seg_o": 6,
+        "digit_o": 1,
+        "count_o": 1,
+        "stable_o": 1
+      }
+    },
+    {
+      "tick": 25,
+      "values": {
+        "clk_i": 0,
+        "rst_i": 0,
+        "key_i": 0,
+        "sw_i": 0,
+        "led_o": 1,
+        "spare_o": 0,
+        "seg_o": 6,
+        "digit_o": 1,
+        "count_o": 1,
+        "stable_o": 1
+      }
+    },
+    {
+      "tick": 26,
+      "values": {
+        "clk_i": 1,
+        "rst_i": 0,
+        "key_i": 0,
+        "sw_i": 0,
+        "led_o": 1,
+        "spare_o": 0,
+        "seg_o": 6,
+        "digit_o": 1,
+        "count_o": 1,
+        "stable_o": 1
+      }
+    },
+    {
+      "tick": 27,
+      "values": {
+        "clk_i": 0,
+        "rst_i": 0,
+        "key_i": 0,
+        "sw_i": 0,
+        "led_o": 1,
+        "spare_o": 0,
+        "seg_o": 6,
+        "digit_o": 1,
+        "count_o": 1,
+        "stable_o": 1
+      }
+    },
+    {
+      "tick": 28,
+      "values": {
+        "clk_i": 1,
+        "rst_i": 0,
+        "key_i": 0,
+        "sw_i": 0,
+        "led_o": 1,
+        "spare_o": 0,
+        "seg_o": 6,
+        "digit_o": 1,
+        "count_o": 1,
+        "stable_o": 1
+      }
+    },
+    {
+      "tick": 29,
+      "values": {
+        "clk_i": 0,
+        "rst_i": 0,
+        "key_i": 0,
+        "sw_i": 0,
+        "led_o": 1,
+        "spare_o": 0,
+        "seg_o": 6,
+        "digit_o": 1,
+        "count_o": 1,
+        "stable_o": 1
+      }
+    },
+    {
+      "tick": 30,
+      "values": {
+        "clk_i": 1,
+        "rst_i": 0,
+        "key_i": 0,
+        "sw_i": 0,
+        "led_o": 1,
+        "spare_o": 0,
+        "seg_o": 6,
+        "digit_o": 1,
+        "count_o": 1,
+        "stable_o": 1
+      }
+    },
+    {
+      "tick": 31,
+      "values": {
+        "clk_i": 0,
+        "rst_i": 0,
+        "key_i": 0,
+        "sw_i": 0,
+        "led_o": 1,
+        "spare_o": 0,
+        "seg_o": 6,
+        "digit_o": 1,
+        "count_o": 1,
+        "stable_o": 1
+      }
+    },
+    {
+      "tick": 32,
+      "values": {
+        "clk_i": 1,
+        "rst_i": 0,
+        "key_i": 0,
+        "sw_i": 0,
+        "led_o": 0,
+        "spare_o": 0,
+        "seg_o": 6,
+        "digit_o": 1,
+        "count_o": 1,
+        "stable_o": 0
+      }
+    }
+  ]
+}

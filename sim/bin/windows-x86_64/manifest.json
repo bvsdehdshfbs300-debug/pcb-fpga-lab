@@ -1,0 +1,20 @@
+{
+  "platform": "windows-x86_64",
+  "engine": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+  "compiler": "x86_64-w64-mingw32-g++-posix (GCC) 13-posix",
+  "runner_sha256": "94b7bb6e2d480f9df4c11699ea024ca74a5b14c462852b46e905261506f3e935",
+  "models": {
+    "logic": {
+      "rtl_sha256": "7e53631cae7597db1b40ce37fff134b65c81dbedd9ff2ed9ce95f0f940dbf670",
+      "exe_sha256": "6792db3b1a6f396bfbfffb27bab95cc0cdf5d27f76e2ebd5ac26640ed96724ed"
+    },
+    "switch": {
+      "rtl_sha256": "0dbd53d8878f38e6f5dd3e748a4de879fcb39a8d2c6e537f144b976a22e4e3c3",
+      "exe_sha256": "2d97a41721f7307d311901649c5b53147c47fe11c1f5c4772ba5f54cb5a1b02c"
+    },
+    "counter": {
+      "rtl_sha256": "a56786ff8b1dab257e04ec0accbf6d56eb04465166da1b1421f91c9f7e661384",
+      "exe_sha256": "b96bb520278f0db1522144640ab457c69e4a201018c89492b4a473b9614cd2a2"
+    }
+  }
+}

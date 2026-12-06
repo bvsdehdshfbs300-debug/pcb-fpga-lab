@@ -1,0 +1,22 @@
+{
+  "icarus": "Icarus Verilog version 12.0 (stable) ()",
+  "mode": "batch",
+  "golden_vcd_tick_zero_ns": 2,
+  "results": [
+    {
+      "design": "logic",
+      "frames": 7,
+      "assertions": 3
+    },
+    {
+      "design": "switch",
+      "frames": 9,
+      "assertions": 5
+    },
+    {
+      "design": "counter",
+      "frames": 33,
+      "assertions": 6
+    }
+  ]
+}

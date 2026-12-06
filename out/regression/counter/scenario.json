@@ -1,0 +1,93 @@
+{
+  "title": "抖动只触发一次计数",
+  "events": [
+    {
+      "inputs": {
+        "key_i": 1
+      },
+      "cycles": 1
+    },
+    {
+      "inputs": {
+        "key_i": 0
+      },
+      "cycles": 1
+    },
+    {
+      "inputs": {
+        "key_i": 1
+      },
+      "cycles": 1
+    },
+    {
+      "inputs": {
+        "key_i": 0
+      },
+      "cycles": 1
+    },
+    {
+      "inputs": {
+        "key_i": 1
+      },
+      "cycles": 3
+    },
+    {
+      "inputs": {},
+      "cycles": 1
+    },
+    {
+      "inputs": {},
+      "cycles": 4
+    },
+    {
+      "inputs": {
+        "key_i": 0
+      },
+      "cycles": 4
+    }
+  ],
+  "assertions": [
+    {
+      "tick": 0,
+      "values": {
+        "count_o": 0,
+        "seg_o": 63,
+        "digit_o": 1
+      }
+    },
+    {
+      "tick": 14,
+      "values": {
+        "count_o": 0,
+        "stable_o": 0
+      }
+    },
+    {
+      "tick": 15,
+      "values": {
+        "count_o": 0
+      }
+    },
+    {
+      "tick": 16,
+      "values": {
+        "count_o": 1,
+        "seg_o": 6,
+        "stable_o": 1
+      }
+    },
+    {
+      "tick": 24,
+      "values": {
+        "count_o": 1
+      }
+    },
+    {
+      "tick": 32,
+      "values": {
+        "count_o": 1,
+        "stable_o": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+$date
+	Sun Dec  6 10:33:13 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ns
+$end
+$scope module tb $end
+$scope module dut $end
+$var wire 1 ! clk_i $end
+$var wire 4 " count_o [3:0] $end
+$var wire 1 # digit_o $end
+$var wire 1 $ key_i $end
+$var wire 1 % led_o $end
+$var wire 1 & rst_i $end
+$var wire 7 ' seg_o [6:0] $end
+$var wire 1 ( spare_o $end
+$var wire 1 ) stable_o $end
+$var wire 1 * sw_i $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#2
+$dumpvars
+0*
+0)
+0(
+b0 '
+0&
+0%
+0$
+0#
+b0 "
+0!
+$end
+#3
+1%
+1)
+1$
+#4
+1!
+#5
+0!
+#6
+1!
+#7
+0%
+0)
+0$
+0!
+#8
+1!
+#9

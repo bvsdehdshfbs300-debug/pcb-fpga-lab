@@ -1,0 +1,142 @@
+{
+  "result_type": "batch",
+  "time_unit": "1ns",
+  "encoding": "four-state",
+  "frames": [
+    {
+      "tick": 0,
+      "values": {
+        "clk_i": 0,
+        "rst_i": 0,
+        "key_i": 0,
+        "sw_i": 0,
+        "led_o": 0,
+        "spare_o": 0,
+        "seg_o": 0,
+        "digit_o": 0,
+        "count_o": 0,
+        "stable_o": 0
+      }
+    },
+    {
+      "tick": 1,
+      "values": {
+        "clk_i": 0,
+        "rst_i": 0,
+        "key_i": 0,
+        "sw_i": 1,
+        "led_o": 1,
+        "spare_o": 0,
+        "seg_o": 0,
+        "digit_o": 0,
+        "count_o": 0,
+        "stable_o": 0
+      }
+    },
+    {
+      "tick": 2,
+      "values": {
+        "clk_i": 1,
+        "rst_i": 0,
+        "key_i": 0,
+        "sw_i": 1,
+        "led_o": 1,
+        "spare_o": 0,
+        "seg_o": 0,
+        "digit_o": 0,
+        "count_o": 0,
+        "stable_o": 0
+      }
+    },
+    {
+      "tick": 3,
+      "values": {
+        "clk_i": 0,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 1,
+        "led_o": 0,
+        "spare_o": 0,
+        "seg_o": 0,
+        "digit_o": 0,
+        "count_o": 0,
+        "stable_o": 1
+      }
+    },
+    {
+      "tick": 4,
+      "values": {
+        "clk_i": 1,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 1,
+        "led_o": 0,
+        "spare_o": 0,
+        "seg_o": 0,
+        "digit_o": 0,
+        "count_o": 0,
+        "stable_o": 1
+      }
+    },
+    {
+      "tick": 5,
+      "values": {
+        "clk_i": 0,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 0,
+        "led_o": 1,
+        "spare_o": 0,
+        "seg_o": 0,
+        "digit_o": 0,
+        "count_o": 0,
+        "stable_o": 1
+      }
+    },
+    {
+      "tick": 6,
+      "values": {
+        "clk_i": 1,
+        "rst_i": 0,
+        "key_i": 1,
+        "sw_i": 0,
+        "led_o": 1,
+        "spare_o": 0,
+        "seg_o": 0,
+        "digit_o": 0,
+        "count_o": 0,
+        "stable_o": 1
+      }
+    },
+    {
+      "tick": 7,
+      "values": {
+        "clk_i": 0,
+        "rst_i": 0,
+        "key_i": 0,
+        "sw_i": 0,
+        "led_o": 0,
+        "spare_o": 0,
+        "seg_o": 0,
+        "digit_o": 0,
+        "count_o": 0,
+        "stable_o": 0
+      }
+    },
+    {
+      "tick": 8,
+      "values": {
+        "clk_i": 1,
+        "rst_i": 0,
+        "key_i": 0,
+        "sw_i": 0,
+        "led_o": 0,
+        "spare_o": 0,
+        "seg_o": 0,
+        "digit_o": 0,
+        "count_o": 0,
+        "stable_o": 0
+      }
+    }
+  ]
+}
