@@ -1,0 +1,42 @@
+{
+  "scope": "同一台 Windows 主机，全新临时目录、配置与 TEMP；非独立 Windows 安装",
+  "os": "Windows-11-10.0.22631-SP0",
+  "runtime": "Python 3.13.11",
+  "path": "仅发布包 runtime 目录",
+  "entry": "启动实验台.cmd --port 0",
+  "verified_files": 144,
+  "results": [
+    {
+      "board": "A",
+      "design": "logic",
+      "backend": "windows-x86_64",
+      "tick": 6,
+      "trace_sha256": "7aedbce5be17fe1f905bcf66e5faccc82e993efbca941dba0be225140f86eb3f"
+    },
+    {
+      "board": "B",
+      "design": "logic",
+      "backend": "windows-x86_64",
+      "tick": 6,
+      "trace_sha256": "7aedbce5be17fe1f905bcf66e5faccc82e993efbca941dba0be225140f86eb3f"
+    },
+    {
+      "board": "A",
+      "design": "switch",
+      "backend": "windows-x86_64",
+      "tick": 8,
+      "trace_sha256": "84612bc03a1217061aea4d124480882963748a38f340eaff72e049dab3a1d4dc"
+    },
+    {
+      "board": "A",
+      "design": "counter",
+      "backend": "windows-x86_64",
+      "tick": 32,
+      "trace_sha256": "bbf52beb317940e6a972787fc8c8f1d73d8ce048508e16226fce14264c69aa9b"
+    }
+  ],
+  "release_sha256": "51f5bc890fd85824a92d366e509bcb17fad3adfc96f20be4f70f628184b730d1",
+  "repacked_sha256": "51f5bc890fd85824a92d366e509bcb17fad3adfc96f20be4f70f628184b730d1",
+  "offline_repack_content_identical": true,
+  "byte_identical_zip": true
+}
