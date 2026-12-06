@@ -1,0 +1,59 @@
+{
+  "backend": "windows-x86_64",
+  "bindings_hash": "f76729db0b97fccb0139b16a95424a47a21f9986872fad073be93383651a5241",
+  "board": "B",
+  "board_hash": "64e58029e4a5473faf0f5b97274ca6559ad9103ad7aaf8bbc9b8fc091f51ee99",
+  "design": "counter",
+  "engine": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+  "events": [
+    {
+      "cycles": 4,
+      "inputs": {
+        "key_i": 0
+      },
+      "seq": 1,
+      "tick": 1
+    },
+    {
+      "cycles": 1,
+      "inputs": {
+        "key_i": 1
+      },
+      "seq": 2,
+      "tick": 9
+    },
+    {
+      "cycles": 1,
+      "inputs": {
+        "key_i": 0
+      },
+      "seq": 3,
+      "tick": 11
+    },
+    {
+      "cycles": 4,
+      "inputs": {
+        "key_i": 1
+      },
+      "seq": 4,
+      "tick": 13
+    },
+    {
+      "cycles": 4,
+      "inputs": {
+        "key_i": 0
+      },
+      "seq": 5,
+      "tick": 21
+    }
+  ],
+  "format_version": 1,
+  "period_ticks": 2,
+  "result_type": "replay",
+  "rtl_hash": "a56786ff8b1dab257e04ec0accbf6d56eb04465166da1b1421f91c9f7e661384",
+  "run_id": "2efae15db05e4248a0721c2eec01d528",
+  "seed": 0,
+  "tick": 28,
+  "time_unit": "1ns",
+  "trace_sha256": "e8dc401024cf5c39d92afd1eec46a0d6c219e75b00e583380096d909da4784c7"
+}
