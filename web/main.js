@@ -831,10 +831,11 @@ async function configure(importing) {
 }
 function exportFiles() {
   setPlaying(false);
-  showDialog('实验记录');
+  const token = showDialog('实验记录');
   const host = node('div', null, 'modal-inner');
   const list = node('div', null, 'export-list');
   for (const [key, label, file] of [
+    ['archive', '保存完整实验 ZIP', state.design + '.fpga-lab.zip'],
     ['record', '运行记录 JSON', 'run.json'],
     ['vcd', '波形 VCD', 'trace.vcd'],
   ]) {
@@ -844,17 +845,49 @@ function exportFiles() {
     list.append(a);
   }
   host.append(list);
-  const label = node('label', '载入已保存的 run.json', 'field'),
+  const label = node('label', '打开实验存档 ZIP 或当前工程的 run.json', 'field'),
     file = node('input'),
     feedback = node('p');
   file.type = 'file';
-  file.accept = '.json';
+  file.accept = '.json,.zip';
   label.append(file);
   host.append(label, feedback);
   $('#modal-body').append(host);
   file.onchange = async () => {
+    host.querySelector('.restore-preview')?.remove();
+    const chosen = file.files?.[0];
+    if (!chosen) return;
+    feedback.textContent = '';
     try {
-      const record = JSON.parse(await file.files[0].text());
+      if (chosen.name.toLowerCase().endsWith('.zip')) {
+        feedback.textContent = '正在校验板卡、RTL 和运行记录…';
+        const saved = await api('/experiments/preview', chosen);
+        if (token !== draftToken || chosen !== file.files[0]) return;
+        const {board, record, rtl} = saved;
+        const preview = node('section', null, 'restore-preview');
+        const details = node('details');
+        details.append(node('summary', '查看存档中的 RTL'), node('pre', rtl));
+        const restore = node('button', '运行此存档并核对波形', 'primary');
+        preview.append(node('p', board.manifest.boardId + ' · ' + board.manifest.revision +
+          ' 版 · ' + record.events.length + ' 条输入记录 · ' + record.tick + ' tick'), details, restore);
+        host.append(preview);
+        feedback.textContent = '文件校验通过。请确认 RTL 来源后运行。';
+        restore.onclick = async () => {
+          restore.disabled = true;
+          try {
+            await installSession(board.id, record.design, board, rtl, board.bindings,
+              record.events, false, s => ['trace_sha256','board_hash','bindings_hash','rtl_hash']
+                .every(k => s[k] === record[k]));
+            $('#modal').close();
+            message('实验已恢复，重算波形与存档的 SHA-256 一致。');
+          } catch (error) {
+            feedback.textContent = errorText(error);
+            restore.disabled = false;
+          }
+        };
+        return;
+      }
+      const record = JSON.parse(await chosen.text());
       for (const k of ['board_hash', 'bindings_hash', 'rtl_hash', 'design'])
         if (record[k] !== state[k]) throw new Error('记录与当前工程不匹配：' + k);
       if (!Array.isArray(record.events) || typeof record.trace_sha256 !== 'string')

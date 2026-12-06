@@ -4,6 +4,7 @@ import json
 import math
 import os
 import platform
+import tempfile
 from pathlib import Path
 from statistics import median
 from time import perf_counter
@@ -201,6 +202,52 @@ def check(url, dest, channel):
             wait("document.querySelector('#notice').textContent.includes('会话已恢复')",timeout=120000)
             report['tests'].append('无效 RTL 编译后可恢复、4096 点窗口、旋转、会话断开后重播并校验')
 
+            # Archive a user's edited design and port mapping and restore it after switching revisions.
+            page.locator('#settings').click()
+            page.locator('#config-design').select_option('logic')
+            page.locator('#rtl-details summary').click()
+            wait("document.querySelector('#rtl').value.includes('assign led_o = key_i;') && !document.querySelector('#rtl').readOnly")
+            custom = page.locator('#rtl').input_value().replace('assign led_o = key_i;','assign led_o = ~key_i;')
+            page.locator('#rtl').fill(custom)
+            page.locator('[data-port=led_o]').fill('LED_SPARE')
+            page.locator('[data-port=spare_o]').fill('LED_OUT')
+            page.locator('#apply').click()
+            wait("!document.querySelector('#modal').open",timeout=120000)
+            page.locator('#play').click()
+            page.locator('#step').click()
+            wait("!document.querySelector('#stage-time').textContent.endsWith('= 0 tick')")
+            page.locator('#export').click()
+            def read_open_record():
+                link=page.get_by_role('link',name='运行记录 JSON').get_attribute('href')
+                return page.request.get(url.rstrip('/')+link).json()
+            saved = read_open_record()
+            with tempfile.TemporaryDirectory(prefix='pcb-qa-archive-') as scratch:
+                with page.expect_download() as event:
+                    page.get_by_role('link',name='保存完整实验 ZIP').click()
+                archive=Path(scratch)/'edited.fpga-lab.zip'
+                event.value.save_as(archive)
+                assert archive.stat().st_size>0
+                page.locator('dialog .modal-head button').click()
+                page.get_by_role('button',name='B',exact=True).click()
+                wait("document.querySelector('#model-rev').textContent==='REV B' && !document.querySelector('#export').disabled")
+                page.locator('#export').click()
+                assert read_open_record()['board_hash'] != saved['board_hash']
+                page.locator('dialog input[type=file]').set_input_files(archive)
+                wait("!!document.querySelector('.restore-preview pre')")
+                assert page.locator('.restore-preview pre').text_content() == custom
+                assert page.locator('#model-rev').inner_text()=='REV B'
+                page.get_by_role('button',name='运行此存档并核对波形').click()
+                wait("!document.querySelector('#modal').open && document.querySelector('#notice').textContent.includes('SHA-256')",timeout=120000)
+            assert page.locator('#model-rev').inner_text()=='REV A'
+            page.locator('#export').click()
+            recovered=read_open_record()
+            assert recovered['run_id']!=saved['run_id']
+            for key in ['board_hash','rtl_hash','bindings_hash','trace_sha256','events','tick']:
+                assert recovered[key]==saved[key],key
+            report['archive_restore']={key:recovered[key] for key in ('board_hash','rtl_hash','bindings_hash','trace_sha256')}
+            report['archive_restore'].update(before_run=saved['run_id'],restored_run=recovered['run_id'])
+            page.locator('dialog .modal-head button').click()
+            report['tests'].append('自定义 RTL 和端口映射完整 ZIP：下载、切 B、预览、还原 A，运行 ID 已更新且四项哈希一致')
             page.set_viewport_size({"width":390,"height":844})
             page.reload()
             wait("document.querySelector('#live').textContent==='运行中'",timeout=120000)

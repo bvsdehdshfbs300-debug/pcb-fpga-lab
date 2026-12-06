@@ -1001,3 +1001,6 @@ dialog::backdrop {
 .modal-inner > .empty + button {
   margin-top: 8px;
 }
+
+.restore-preview details {margin: 12px 0}
+.restore-preview pre {max-height: 15rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; background: #f1f3ed}
