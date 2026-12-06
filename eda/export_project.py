@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import uuid
 import zipfile
 
@@ -106,7 +107,18 @@ def export(project, profile, bindings, output, exe, pcb=None, sheet=None, raw_on
                 params = json.dumps(dict(part=part, pcb=pcb, sheet=sheet))
                 return call(exe, "invoke", "--session", sid, "--code-file", str(HERE / "export-session.js"),
                             "--args", params, "--timeout", "120000")
-            info = invoke("info")
+            # Newly opened windows can report success before the extension API is ready.
+            deadline = time.monotonic() + 45
+            while True:
+                try:
+                    info = invoke("info")
+                    break
+                except ValueError as exc:
+                    if time.monotonic() >= deadline or not any(
+                        word in str(exc) for word in ("工程尚未就绪", "当前会话没有工程")
+                    ):
+                        raise
+                    time.sleep(1)
             original = target / "original"
             original.mkdir()
             records = {}

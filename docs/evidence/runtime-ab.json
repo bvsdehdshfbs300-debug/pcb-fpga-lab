@@ -1,0 +1,932 @@
+{
+  "logic": {
+    "design": "logic",
+    "title": "按键点灯",
+    "rtl_hash": "7e53631cae7597db1b40ce37fff134b65c81dbedd9ff2ed9ce95f0f940dbf670",
+    "bindings_hash": "f76729db0b97fccb0139b16a95424a47a21f9986872fad073be93383651a5241",
+    "rows": [
+      {
+        "tick": 0,
+        "inputs": {
+          "key_i": 0,
+          "sw_i": 0,
+          "rst_i": 0
+        },
+        "values": {
+          "clk_i": 0,
+          "rst_i": 0,
+          "key_i": 0,
+          "sw_i": 0,
+          "led_o": 0,
+          "spare_o": 0,
+          "seg_o": 0,
+          "digit_o": 0,
+          "count_o": 0,
+          "stable_o": 0
+        },
+        "boards": {
+          "A": {
+            "D1": 0,
+            "D2": 0
+          },
+          "B": {
+            "D1": 0,
+            "D2": 0
+          }
+        }
+      },
+      {
+        "tick": 4,
+        "inputs": {
+          "key_i": 1,
+          "sw_i": 0,
+          "rst_i": 0
+        },
+        "values": {
+          "clk_i": 1,
+          "rst_i": 0,
+          "key_i": 1,
+          "sw_i": 0,
+          "led_o": 1,
+          "spare_o": 0,
+          "seg_o": 0,
+          "digit_o": 0,
+          "count_o": 0,
+          "stable_o": 1
+        },
+        "boards": {
+          "A": {
+            "D1": 1,
+            "D2": 0
+          },
+          "B": {
+            "D1": 0,
+            "D2": 1
+          }
+        }
+      },
+      {
+        "tick": 6,
+        "inputs": {
+          "key_i": 0,
+          "sw_i": 0,
+          "rst_i": 0
+        },
+        "values": {
+          "clk_i": 1,
+          "rst_i": 0,
+          "key_i": 0,
+          "sw_i": 0,
+          "led_o": 0,
+          "spare_o": 0,
+          "seg_o": 0,
+          "digit_o": 0,
+          "count_o": 0,
+          "stable_o": 0
+        },
+        "boards": {
+          "A": {
+            "D1": 0,
+            "D2": 0
+          },
+          "B": {
+            "D1": 0,
+            "D2": 0
+          }
+        }
+      }
+    ],
+    "checks": {
+      "same_rtl": true,
+      "same_bindings": true,
+      "same_inputs": true,
+      "same_geometry": true,
+      "same_trace": true,
+      "swapped_leds": true
+    },
+    "paths": {
+      "A": {
+        "D1": "D1.A → LED1_ANODE → R1 → LED_OUT → led_o",
+        "D2": "D2.A → LED2_ANODE → R2 → LED_SPARE → spare_o"
+      },
+      "B": {
+        "D1": "D1.A → LED1_ANODE → R1 → LED_SPARE → spare_o",
+        "D2": "D2.A → LED2_ANODE → R2 → LED_OUT → led_o"
+      }
+    },
+    "runs": {
+      "A": {
+        "format_version": 1,
+        "run_id": "8b045c87728841baa6fc020865cd7ba7",
+        "design": "logic",
+        "board_hash": "9fef14ddc568125c4c31527c0d9bc5e1a81362cf4879083e78e2c868b5f52f33",
+        "bindings_hash": "f76729db0b97fccb0139b16a95424a47a21f9986872fad073be93383651a5241",
+        "rtl_hash": "7e53631cae7597db1b40ce37fff134b65c81dbedd9ff2ed9ce95f0f940dbf670",
+        "engine": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+        "backend": "windows-x86_64",
+        "seed": 0,
+        "time_unit": "1ns",
+        "period_ticks": 2,
+        "tick": 6,
+        "result_type": "live",
+        "trace_sha256": "7aedbce5be17fe1f905bcf66e5faccc82e993efbca941dba0be225140f86eb3f",
+        "events": [
+          {
+            "seq": 1,
+            "tick": 1,
+            "inputs": {
+              "key_i": 1
+            },
+            "cycles": 2
+          },
+          {
+            "seq": 2,
+            "tick": 5,
+            "inputs": {
+              "key_i": 0
+            },
+            "cycles": 1
+          }
+        ]
+      },
+      "B": {
+        "format_version": 1,
+        "run_id": "9d8f15bb7e1c4e2ab18cb4e584f65bb3",
+        "design": "logic",
+        "board_hash": "64e58029e4a5473faf0f5b97274ca6559ad9103ad7aaf8bbc9b8fc091f51ee99",
+        "bindings_hash": "f76729db0b97fccb0139b16a95424a47a21f9986872fad073be93383651a5241",
+        "rtl_hash": "7e53631cae7597db1b40ce37fff134b65c81dbedd9ff2ed9ce95f0f940dbf670",
+        "engine": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+        "backend": "windows-x86_64",
+        "seed": 0,
+        "time_unit": "1ns",
+        "period_ticks": 2,
+        "tick": 6,
+        "result_type": "live",
+        "trace_sha256": "7aedbce5be17fe1f905bcf66e5faccc82e993efbca941dba0be225140f86eb3f",
+        "events": [
+          {
+            "seq": 1,
+            "tick": 1,
+            "inputs": {
+              "key_i": 1
+            },
+            "cycles": 2
+          },
+          {
+            "seq": 2,
+            "tick": 5,
+            "inputs": {
+              "key_i": 0
+            },
+            "cycles": 1
+          }
+        ]
+      }
+    },
+    "sources": {
+      "A": "嘉立创专业版导出 · FPGA-Lab-A / PCB1 / P1",
+      "B": "嘉立创专业版导出 · FPGA-Lab-B / PCB1 / P1"
+    }
+  },
+  "switch": {
+    "design": "switch",
+    "title": "拨码真值表",
+    "rtl_hash": "0dbd53d8878f38e6f5dd3e748a4de879fcb39a8d2c6e537f144b976a22e4e3c3",
+    "bindings_hash": "f76729db0b97fccb0139b16a95424a47a21f9986872fad073be93383651a5241",
+    "rows": [
+      {
+        "tick": 0,
+        "inputs": {
+          "key_i": 0,
+          "sw_i": 0,
+          "rst_i": 0
+        },
+        "values": {
+          "clk_i": 0,
+          "rst_i": 0,
+          "key_i": 0,
+          "sw_i": 0,
+          "led_o": 0,
+          "spare_o": 0,
+          "seg_o": 0,
+          "digit_o": 0,
+          "count_o": 0,
+          "stable_o": 0
+        },
+        "boards": {
+          "A": {
+            "D1": 0,
+            "D2": 0
+          },
+          "B": {
+            "D1": 0,
+            "D2": 0
+          }
+        }
+      },
+      {
+        "tick": 2,
+        "inputs": {
+          "key_i": 0,
+          "sw_i": 1,
+          "rst_i": 0
+        },
+        "values": {
+          "clk_i": 1,
+          "rst_i": 0,
+          "key_i": 0,
+          "sw_i": 1,
+          "led_o": 1,
+          "spare_o": 0,
+          "seg_o": 0,
+          "digit_o": 0,
+          "count_o": 0,
+          "stable_o": 0
+        },
+        "boards": {
+          "A": {
+            "D1": 1,
+            "D2": 0
+          },
+          "B": {
+            "D1": 0,
+            "D2": 1
+          }
+        }
+      },
+      {
+        "tick": 4,
+        "inputs": {
+          "key_i": 1,
+          "sw_i": 1,
+          "rst_i": 0
+        },
+        "values": {
+          "clk_i": 1,
+          "rst_i": 0,
+          "key_i": 1,
+          "sw_i": 1,
+          "led_o": 0,
+          "spare_o": 0,
+          "seg_o": 0,
+          "digit_o": 0,
+          "count_o": 0,
+          "stable_o": 1
+        },
+        "boards": {
+          "A": {
+            "D1": 0,
+            "D2": 0
+          },
+          "B": {
+            "D1": 0,
+            "D2": 0
+          }
+        }
+      },
+      {
+        "tick": 6,
+        "inputs": {
+          "key_i": 1,
+          "sw_i": 0,
+          "rst_i": 0
+        },
+        "values": {
+          "clk_i": 1,
+          "rst_i": 0,
+          "key_i": 1,
+          "sw_i": 0,
+          "led_o": 1,
+          "spare_o": 0,
+          "seg_o": 0,
+          "digit_o": 0,
+          "count_o": 0,
+          "stable_o": 1
+        },
+        "boards": {
+          "A": {
+            "D1": 1,
+            "D2": 0
+          },
+          "B": {
+            "D1": 0,
+            "D2": 1
+          }
+        }
+      },
+      {
+        "tick": 8,
+        "inputs": {
+          "key_i": 0,
+          "sw_i": 0,
+          "rst_i": 0
+        },
+        "values": {
+          "clk_i": 1,
+          "rst_i": 0,
+          "key_i": 0,
+          "sw_i": 0,
+          "led_o": 0,
+          "spare_o": 0,
+          "seg_o": 0,
+          "digit_o": 0,
+          "count_o": 0,
+          "stable_o": 0
+        },
+        "boards": {
+          "A": {
+            "D1": 0,
+            "D2": 0
+          },
+          "B": {
+            "D1": 0,
+            "D2": 0
+          }
+        }
+      }
+    ],
+    "checks": {
+      "same_rtl": true,
+      "same_bindings": true,
+      "same_inputs": true,
+      "same_geometry": true,
+      "same_trace": true,
+      "swapped_leds": true
+    },
+    "paths": {
+      "A": {
+        "D1": "D1.A → LED1_ANODE → R1 → LED_OUT → led_o",
+        "D2": "D2.A → LED2_ANODE → R2 → LED_SPARE → spare_o"
+      },
+      "B": {
+        "D1": "D1.A → LED1_ANODE → R1 → LED_SPARE → spare_o",
+        "D2": "D2.A → LED2_ANODE → R2 → LED_OUT → led_o"
+      }
+    },
+    "runs": {
+      "A": {
+        "format_version": 1,
+        "run_id": "3f4233ae53b34dfeac50bfb1b04c8f77",
+        "design": "switch",
+        "board_hash": "9fef14ddc568125c4c31527c0d9bc5e1a81362cf4879083e78e2c868b5f52f33",
+        "bindings_hash": "f76729db0b97fccb0139b16a95424a47a21f9986872fad073be93383651a5241",
+        "rtl_hash": "0dbd53d8878f38e6f5dd3e748a4de879fcb39a8d2c6e537f144b976a22e4e3c3",
+        "engine": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+        "backend": "windows-x86_64",
+        "seed": 0,
+        "time_unit": "1ns",
+        "period_ticks": 2,
+        "tick": 8,
+        "result_type": "live",
+        "trace_sha256": "84612bc03a1217061aea4d124480882963748a38f340eaff72e049dab3a1d4dc",
+        "events": [
+          {
+            "seq": 1,
+            "tick": 1,
+            "inputs": {
+              "sw_i": 1
+            },
+            "cycles": 1
+          },
+          {
+            "seq": 2,
+            "tick": 3,
+            "inputs": {
+              "key_i": 1
+            },
+            "cycles": 1
+          },
+          {
+            "seq": 3,
+            "tick": 5,
+            "inputs": {
+              "sw_i": 0
+            },
+            "cycles": 1
+          },
+          {
+            "seq": 4,
+            "tick": 7,
+            "inputs": {
+              "key_i": 0
+            },
+            "cycles": 1
+          }
+        ]
+      },
+      "B": {
+        "format_version": 1,
+        "run_id": "8182c81409da47cc9b4bc55e9a7a0f5e",
+        "design": "switch",
+        "board_hash": "64e58029e4a5473faf0f5b97274ca6559ad9103ad7aaf8bbc9b8fc091f51ee99",
+        "bindings_hash": "f76729db0b97fccb0139b16a95424a47a21f9986872fad073be93383651a5241",
+        "rtl_hash": "0dbd53d8878f38e6f5dd3e748a4de879fcb39a8d2c6e537f144b976a22e4e3c3",
+        "engine": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+        "backend": "windows-x86_64",
+        "seed": 0,
+        "time_unit": "1ns",
+        "period_ticks": 2,
+        "tick": 8,
+        "result_type": "live",
+        "trace_sha256": "84612bc03a1217061aea4d124480882963748a38f340eaff72e049dab3a1d4dc",
+        "events": [
+          {
+            "seq": 1,
+            "tick": 1,
+            "inputs": {
+              "sw_i": 1
+            },
+            "cycles": 1
+          },
+          {
+            "seq": 2,
+            "tick": 3,
+            "inputs": {
+              "key_i": 1
+            },
+            "cycles": 1
+          },
+          {
+            "seq": 3,
+            "tick": 5,
+            "inputs": {
+              "sw_i": 0
+            },
+            "cycles": 1
+          },
+          {
+            "seq": 4,
+            "tick": 7,
+            "inputs": {
+              "key_i": 0
+            },
+            "cycles": 1
+          }
+        ]
+      }
+    },
+    "sources": {
+      "A": "嘉立创专业版导出 · FPGA-Lab-A / PCB1 / P1",
+      "B": "嘉立创专业版导出 · FPGA-Lab-B / PCB1 / P1"
+    }
+  },
+  "counter": {
+    "design": "counter",
+    "title": "抖动只触发一次计数",
+    "rtl_hash": "a56786ff8b1dab257e04ec0accbf6d56eb04465166da1b1421f91c9f7e661384",
+    "bindings_hash": "f76729db0b97fccb0139b16a95424a47a21f9986872fad073be93383651a5241",
+    "rows": [
+      {
+        "tick": 0,
+        "inputs": {
+          "key_i": 0,
+          "sw_i": 0,
+          "rst_i": 0
+        },
+        "values": {
+          "clk_i": 0,
+          "rst_i": 0,
+          "key_i": 0,
+          "sw_i": 0,
+          "led_o": 0,
+          "spare_o": 0,
+          "seg_o": 63,
+          "digit_o": 1,
+          "count_o": 0,
+          "stable_o": 0
+        },
+        "boards": {
+          "A": {
+            "D1": 0,
+            "D2": 0
+          },
+          "B": {
+            "D1": 0,
+            "D2": 0
+          }
+        }
+      },
+      {
+        "tick": 2,
+        "inputs": {
+          "key_i": 1,
+          "sw_i": 0,
+          "rst_i": 0
+        },
+        "values": {
+          "clk_i": 1,
+          "rst_i": 0,
+          "key_i": 1,
+          "sw_i": 0,
+          "led_o": 0,
+          "spare_o": 0,
+          "seg_o": 63,
+          "digit_o": 1,
+          "count_o": 0,
+          "stable_o": 0
+        },
+        "boards": {
+          "A": {
+            "D1": 0,
+            "D2": 0
+          },
+          "B": {
+            "D1": 0,
+            "D2": 0
+          }
+        }
+      },
+      {
+        "tick": 4,
+        "inputs": {
+          "key_i": 0,
+          "sw_i": 0,
+          "rst_i": 0
+        },
+        "values": {
+          "clk_i": 1,
+          "rst_i": 0,
+          "key_i": 0,
+          "sw_i": 0,
+          "led_o": 0,
+          "spare_o": 0,
+          "seg_o": 63,
+          "digit_o": 1,
+          "count_o": 0,
+          "stable_o": 0
+        },
+        "boards": {
+          "A": {
+            "D1": 0,
+            "D2": 0
+          },
+          "B": {
+            "D1": 0,
+            "D2": 0
+          }
+        }
+      },
+      {
+        "tick": 6,
+        "inputs": {
+          "key_i": 1,
+          "sw_i": 0,
+          "rst_i": 0
+        },
+        "values": {
+          "clk_i": 1,
+          "rst_i": 0,
+          "key_i": 1,
+          "sw_i": 0,
+          "led_o": 0,
+          "spare_o": 0,
+          "seg_o": 63,
+          "digit_o": 1,
+          "count_o": 0,
+          "stable_o": 0
+        },
+        "boards": {
+          "A": {
+            "D1": 0,
+            "D2": 0
+          },
+          "B": {
+            "D1": 0,
+            "D2": 0
+          }
+        }
+      },
+      {
+        "tick": 8,
+        "inputs": {
+          "key_i": 0,
+          "sw_i": 0,
+          "rst_i": 0
+        },
+        "values": {
+          "clk_i": 1,
+          "rst_i": 0,
+          "key_i": 0,
+          "sw_i": 0,
+          "led_o": 0,
+          "spare_o": 0,
+          "seg_o": 63,
+          "digit_o": 1,
+          "count_o": 0,
+          "stable_o": 0
+        },
+        "boards": {
+          "A": {
+            "D1": 0,
+            "D2": 0
+          },
+          "B": {
+            "D1": 0,
+            "D2": 0
+          }
+        }
+      },
+      {
+        "tick": 14,
+        "inputs": {
+          "key_i": 1,
+          "sw_i": 0,
+          "rst_i": 0
+        },
+        "values": {
+          "clk_i": 1,
+          "rst_i": 0,
+          "key_i": 1,
+          "sw_i": 0,
+          "led_o": 0,
+          "spare_o": 0,
+          "seg_o": 63,
+          "digit_o": 1,
+          "count_o": 0,
+          "stable_o": 0
+        },
+        "boards": {
+          "A": {
+            "D1": 0,
+            "D2": 0
+          },
+          "B": {
+            "D1": 0,
+            "D2": 0
+          }
+        }
+      },
+      {
+        "tick": 16,
+        "inputs": {
+          "key_i": 1,
+          "sw_i": 0,
+          "rst_i": 0
+        },
+        "values": {
+          "clk_i": 1,
+          "rst_i": 0,
+          "key_i": 1,
+          "sw_i": 0,
+          "led_o": 1,
+          "spare_o": 0,
+          "seg_o": 6,
+          "digit_o": 1,
+          "count_o": 1,
+          "stable_o": 1
+        },
+        "boards": {
+          "A": {
+            "D1": 1,
+            "D2": 0
+          },
+          "B": {
+            "D1": 0,
+            "D2": 1
+          }
+        }
+      },
+      {
+        "tick": 24,
+        "inputs": {
+          "key_i": 1,
+          "sw_i": 0,
+          "rst_i": 0
+        },
+        "values": {
+          "clk_i": 1,
+          "rst_i": 0,
+          "key_i": 1,
+          "sw_i": 0,
+          "led_o": 1,
+          "spare_o": 0,
+          "seg_o": 6,
+          "digit_o": 1,
+          "count_o": 1,
+          "stable_o": 1
+        },
+        "boards": {
+          "A": {
+            "D1": 1,
+            "D2": 0
+          },
+          "B": {
+            "D1": 0,
+            "D2": 1
+          }
+        }
+      },
+      {
+        "tick": 32,
+        "inputs": {
+          "key_i": 0,
+          "sw_i": 0,
+          "rst_i": 0
+        },
+        "values": {
+          "clk_i": 1,
+          "rst_i": 0,
+          "key_i": 0,
+          "sw_i": 0,
+          "led_o": 0,
+          "spare_o": 0,
+          "seg_o": 6,
+          "digit_o": 1,
+          "count_o": 1,
+          "stable_o": 0
+        },
+        "boards": {
+          "A": {
+            "D1": 0,
+            "D2": 0
+          },
+          "B": {
+            "D1": 0,
+            "D2": 0
+          }
+        }
+      }
+    ],
+    "checks": {
+      "same_rtl": true,
+      "same_bindings": true,
+      "same_inputs": true,
+      "same_geometry": true,
+      "same_trace": true,
+      "swapped_leds": true
+    },
+    "paths": {
+      "A": {
+        "D1": "D1.A → LED1_ANODE → R1 → LED_OUT → led_o",
+        "D2": "D2.A → LED2_ANODE → R2 → LED_SPARE → spare_o"
+      },
+      "B": {
+        "D1": "D1.A → LED1_ANODE → R1 → LED_SPARE → spare_o",
+        "D2": "D2.A → LED2_ANODE → R2 → LED_OUT → led_o"
+      }
+    },
+    "runs": {
+      "A": {
+        "format_version": 1,
+        "run_id": "d4dfc17bdfe042489d2ddf9788278f34",
+        "design": "counter",
+        "board_hash": "9fef14ddc568125c4c31527c0d9bc5e1a81362cf4879083e78e2c868b5f52f33",
+        "bindings_hash": "f76729db0b97fccb0139b16a95424a47a21f9986872fad073be93383651a5241",
+        "rtl_hash": "a56786ff8b1dab257e04ec0accbf6d56eb04465166da1b1421f91c9f7e661384",
+        "engine": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+        "backend": "windows-x86_64",
+        "seed": 0,
+        "time_unit": "1ns",
+        "period_ticks": 2,
+        "tick": 32,
+        "result_type": "live",
+        "trace_sha256": "bbf52beb317940e6a972787fc8c8f1d73d8ce048508e16226fce14264c69aa9b",
+        "events": [
+          {
+            "seq": 1,
+            "tick": 1,
+            "inputs": {
+              "key_i": 1
+            },
+            "cycles": 1
+          },
+          {
+            "seq": 2,
+            "tick": 3,
+            "inputs": {
+              "key_i": 0
+            },
+            "cycles": 1
+          },
+          {
+            "seq": 3,
+            "tick": 5,
+            "inputs": {
+              "key_i": 1
+            },
+            "cycles": 1
+          },
+          {
+            "seq": 4,
+            "tick": 7,
+            "inputs": {
+              "key_i": 0
+            },
+            "cycles": 1
+          },
+          {
+            "seq": 5,
+            "tick": 9,
+            "inputs": {
+              "key_i": 1
+            },
+            "cycles": 3
+          },
+          {
+            "seq": 6,
+            "tick": 15,
+            "inputs": {},
+            "cycles": 1
+          },
+          {
+            "seq": 7,
+            "tick": 17,
+            "inputs": {},
+            "cycles": 4
+          },
+          {
+            "seq": 8,
+            "tick": 25,
+            "inputs": {
+              "key_i": 0
+            },
+            "cycles": 4
+          }
+        ]
+      },
+      "B": {
+        "format_version": 1,
+        "run_id": "7623d254d6964140b6a0decb44d294f2",
+        "design": "counter",
+        "board_hash": "64e58029e4a5473faf0f5b97274ca6559ad9103ad7aaf8bbc9b8fc091f51ee99",
+        "bindings_hash": "f76729db0b97fccb0139b16a95424a47a21f9986872fad073be93383651a5241",
+        "rtl_hash": "a56786ff8b1dab257e04ec0accbf6d56eb04465166da1b1421f91c9f7e661384",
+        "engine": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+        "backend": "windows-x86_64",
+        "seed": 0,
+        "time_unit": "1ns",
+        "period_ticks": 2,
+        "tick": 32,
+        "result_type": "live",
+        "trace_sha256": "bbf52beb317940e6a972787fc8c8f1d73d8ce048508e16226fce14264c69aa9b",
+        "events": [
+          {
+            "seq": 1,
+            "tick": 1,
+            "inputs": {
+              "key_i": 1
+            },
+            "cycles": 1
+          },
+          {
+            "seq": 2,
+            "tick": 3,
+            "inputs": {
+              "key_i": 0
+            },
+            "cycles": 1
+          },
+          {
+            "seq": 3,
+            "tick": 5,
+            "inputs": {
+              "key_i": 1
+            },
+            "cycles": 1
+          },
+          {
+            "seq": 4,
+            "tick": 7,
+            "inputs": {
+              "key_i": 0
+            },
+            "cycles": 1
+          },
+          {
+            "seq": 5,
+            "tick": 9,
+            "inputs": {
+              "key_i": 1
+            },
+            "cycles": 3
+          },
+          {
+            "seq": 6,
+            "tick": 15,
+            "inputs": {},
+            "cycles": 1
+          },
+          {
+            "seq": 7,
+            "tick": 17,
+            "inputs": {},
+            "cycles": 4
+          },
+          {
+            "seq": 8,
+            "tick": 25,
+            "inputs": {
+              "key_i": 0
+            },
+            "cycles": 4
+          }
+        ]
+      }
+    },
+    "sources": {
+      "A": "嘉立创专业版导出 · FPGA-Lab-A / PCB1 / P1",
+      "B": "嘉立创专业版导出 · FPGA-Lab-B / PCB1 / P1"
+    }
+  }
+}

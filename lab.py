@@ -16,8 +16,11 @@ import time
 from urllib.parse import urlsplit
 import webbrowser
 
-from boardpack import asset_bytes, load_package
+from boardpack import asset_bytes, load_package, rebind
+from boardpack.parsers import decode
+from sim.board_compare import compare
 from sim.session import Session, list_designs
+from sim.toolchain import INPUTS, OUTPUTS
 
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web"
@@ -47,6 +50,7 @@ class Lab:
         self.boards = {}
         self.sessions = {}
         self.build_slot = threading.BoundedSemaphore(2)
+        self.opening = 0
 
     def board_bytes(self, key):
         if key in BUILTINS:
@@ -73,28 +77,39 @@ class Lab:
     def create(self, request):
         key = request.get("board", "A")
         data = self.board_bytes(key)
-        package = load_package(data, bindings=request.get("bindings"))
+        original = load_package(data)
+        edited = request.get("bindings")
+        package = original if edited is None or edited == original["bindings"] else rebind(original, edited)
+        for port, spec in package["bindings"]["ports"].items():
+            expected = INPUTS if spec["direction"] == "input" else OUTPUTS
+            if port not in expected or expected[port] != spec["width"]:
+                raise ValueError(f"bindings.json：{port} 的名称、方向或位宽与本地 top 模块不匹配")
         design = request.get("design", "logic")
         if design not in {d["id"] for d in list_designs()}:
             raise ValueError("未知的 RTL 案例")
         source = request.get("rtl")
         if source is not None and not isinstance(source, str):
             raise ValueError("RTL 必须为单文件文本")
-        binding_hash = (sha(json_bytes(package["bindings"])) if request.get("bindings") is not None
+        binding_hash = (sha(json_bytes(package["bindings"])) if package is not original
                         else package["manifest"]["assets"]["bindings.json"])
         if not self.build_slot.acquire(blocking=False):
             raise HttpError(429, "正在编译其他案例，请稍后重试")
+        handle = secrets.token_hex(16)
         try:
             with self.lock:
-                if len(self.sessions) >= 12:
+                if len(self.sessions) + self.opening >= 12:
                     raise HttpError(429, "会话已满，关闭空闲实验后重试")
-            model = Session(design=design, rtl=source, board_hash=sha(data), bindings_hash=binding_hash)
+                self.opening += 1
+            try:
+                model = Session(design=design, rtl=source, board_hash=sha(data), bindings_hash=binding_hash)
+                with self.lock:
+                    self.sessions[handle] = [model, threading.RLock(), time.monotonic(), key, package["bindings"]]
+                return self.snapshot(handle, model, key)
+            finally:
+                with self.lock:
+                    self.opening -= 1
         finally:
             self.build_slot.release()
-        handle = secrets.token_hex(16)
-        with self.lock:
-            self.sessions[handle] = [model, threading.RLock(), time.monotonic(), key]
-        return self.snapshot(handle, model, key)
 
     @staticmethod
     def snapshot(handle, model, board):
@@ -109,7 +124,7 @@ class Lab:
             entry[1].acquire()
             entry[2] = time.monotonic()
         try:
-            yield entry[0], entry[3]
+            yield entry[0], entry[3], entry[4]
         finally:
             entry[2] = time.monotonic()
             entry[1].release()
@@ -184,6 +199,26 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path.strip("/")
         parts = path.split("/")
         method, lab = self.command, self.server.lab
+        if path == "api/experiments/preview" and method == "POST":
+            from boardpack.experiment import unpack_experiment
+            saved = unpack_experiment(self.body(binary=True))
+            board_data = saved["board"]
+            original_key = next((k for k in BUILTINS if lab.board_bytes(k) == board_data), None)
+            key = original_key or lab.import_board(board_data)["id"]
+            return self.send({"board": lab.describe(key, saved["bindings"]), "rtl": saved["rtl"],
+                              "record": saved["record"]})
+        if path == "api/compare" and method == "POST":
+            request = self.body()
+            if not lab.build_slot.acquire(blocking=False):
+                raise HttpError(429, "其他实验正在准备模型，请稍后重试")
+            try:
+                boards = {}
+                for revision in BUILTINS:
+                    data = lab.board_bytes(revision)
+                    boards[revision] = (load_package(data), sha(data))
+                return self.send(compare(request.get("design", "logic"), boards))
+            finally:
+                lab.build_slot.release()
         if path == "api/catalog" and method == "GET":
             return self.send({"boards": [{"id": r, "label": f"教学板 {r}", "revision": r} for r in BUILTINS],
                               "designs": [dict(d, label=d["title"]) for d in list_designs()],
@@ -193,6 +228,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send((ROOT / "examples" / "rtl" / (parts[2] + ".v")).read_bytes(),
                                  "text/plain; charset=utf-8")
         if parts[:2] == ["api", "boards"]:
+            if len(parts) == 5 and parts[3] == "sources" and method == "GET":
+                asset = {"netlist": "raw/netlist.net", "placements": "raw/placements.csv"}.get(parts[4])
+                if not asset:
+                    raise HttpError(404, "未知工程原件")
+                content = asset_bytes(lab.board_bytes(parts[2]), asset)
+                return self.send(decode(content, asset).encode(), "text/plain; charset=utf-8")
             if len(parts) == 2 and method == "POST":
                 return self.send(lab.import_board(self.body(binary=True)), status=201)
             if len(parts) == 3 and method == "GET":
@@ -217,7 +258,7 @@ class Handler(BaseHTTPRequestHandler):
             if len(parts) in (3, 4):
                 handle = parts[2]
                 action = parts[3] if len(parts) == 4 else ""
-                with lab.session(handle) as (model, board):
+                with lab.session(handle) as (model, board, bindings):
                     if method == "POST":
                         req = self.body()
                         if action == "step":
@@ -232,6 +273,11 @@ class Handler(BaseHTTPRequestHandler):
                         return self.send(dict(model.record(), board=board), filename="run.json")
                     elif method == "GET" and action == "vcd":
                         return self.send(model.vcd().encode(), "text/plain", filename="wave.vcd")
+                    elif method == "GET" and action == "archive":
+                        from boardpack.experiment import pack_experiment
+                        data = pack_experiment(lab.board_bytes(board), model.source, bindings,
+                                               model.record(), model.vcd())
+                        return self.send(data, "application/zip", filename=f"{model.design}-{model.run_id[:8]}.fpga-lab.zip")
                     elif method != "GET" or action:
                         raise HttpError(404, "未知运行操作")
                     return self.send(lab.snapshot(handle, model, board))
