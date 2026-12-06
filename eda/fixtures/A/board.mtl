@@ -1,0 +1,28 @@
+newmtl board
+Kd 0.012 0.13 0.1
+newmtl edge
+Kd 0.09 0.19 0.135
+newmtl silk
+Kd 0.75 0.83 0.71
+newmtl gold
+Kd 0.64 0.4 0.09
+newmtl pin
+Kd 0.46 0.48 0.45
+newmtl black
+Kd 0.024 0.031 0.033
+newmtl chip
+Kd 0.036 0.043 0.046
+newmtl cap
+Kd 0.1 0.12 0.13
+newmtl amber
+Kd 0.36 0.094 0.015
+newmtl green
+Kd 0.016 0.2 0.085
+newmtl housing
+Kd 0.034 0.039 0.047
+newmtl red
+Kd 0.36 0.038 0.026
+newmtl off
+Kd 0.055 0.059 0.057
+newmtl white
+Kd 0.7 0.73 0.67

@@ -1,0 +1,105 @@
+{
+  "boardId": "fpga-lab-01",
+  "revision": "B",
+  "source": "嘉立创专业版导出 · FPGA-Lab-B / PCB1 / P1",
+  "exporterVersion": "EasyEDA Pro 4.1.126",
+  "batchId": "0d35af44-5e59-4fd5-b026-275e67239233",
+  "width": 76,
+  "height": 48,
+  "placementUnit": "mm",
+  "fiducials": [
+    {
+      "ref": "F1",
+      "target": [
+        3,
+        3
+      ]
+    },
+    {
+      "ref": "F2",
+      "target": [
+        73,
+        3
+      ]
+    },
+    {
+      "ref": "F3",
+      "target": [
+        3,
+        45
+      ]
+    },
+    {
+      "ref": "F4",
+      "target": [
+        73,
+        45
+      ]
+    }
+  ],
+  "modelRefs": [],
+  "projectSource": {
+    "FPGA-Lab-B.eprj3": "595f143d0011f8e42f0214b6f9c235d64065c61532f82285f15ebefd792db8b6",
+    "pcb/PCB1.epcb2": "24490f232582459c6c22d3954bd02d7acf905708ff35e44044620c066dc0ce63",
+    "sch/Schematic1/P1.esch2": "d80d5f32e1face42c5b291c3b050400cdc21a2ee2a600070ce29dd95c620108c",
+    "sch/Schematic1/Schematic1.ecfg": "3c47999262ab53c94a91d6d4d15e3ec14a86f65cdbfe0b081381fa47fde16268"
+  },
+  "editorDocuments": {
+    "editor": "4.1.126",
+    "project": "FPGA-Lab-B",
+    "projectUuid": "0dd1afad4c66fbe3e3c20027bd1d716808619f3c44aafc53ed87ed252ef79320",
+    "pcbUuid": "2bf989197047d071",
+    "pageUuid": "2d0d8ff6efd26cf4",
+    "pcb": "PCB1",
+    "schematic": "Schematic1",
+    "page": "P1",
+    "board": "Board1"
+  },
+  "modelMatrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -38,
+    0,
+    24,
+    1
+  ],
+  "appearance": {
+    "library": "field01-v1",
+    "refs": [
+      "U1",
+      "SW1",
+      "SW2",
+      "D1",
+      "D2",
+      "DS1",
+      "J1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "F1",
+      "F2",
+      "F3",
+      "F4"
+    ],
+    "boardSource": "嘉立创原始 OBJ 板体、焊盘与丝印",
+    "componentSource": "按原始坐标放置的原创参数化器件模型",
+    "materialOverrides": {
+      "mtl2": [
+        0.012,
+        0.13,
+        0.1
+      ]
+    }
+  }
+}

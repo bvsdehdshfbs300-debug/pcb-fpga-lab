@@ -1,0 +1,11 @@
+{
+  "boardId": "fpga-lab-01",
+  "revision": "A",
+  "batchId": "fixture-01-A",
+  "assets": {
+    "placements.csv": "0a60121b2de40f5ae80e669cd69dae157924f4cb0b755125d31e6825bf912f2e",
+    "netlist.net": "19b85e9a72a85a2cc1212b5a9c21096545ba299ea719ecb6f99738da65e678da",
+    "board.obj": "c7dcade54eb4b71afaf30a8013b4867d437978ea00454a4004fd76cc0175f15f",
+    "board.mtl": "b771df90cddcf5a901edc9904dbdc6abcbcefc407964ab6a4a3d85fc0e5dcc62"
+  }
+}

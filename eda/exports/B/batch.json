@@ -1,0 +1,28 @@
+{
+  "boardId": "fpga-lab-01",
+  "revision": "B",
+  "batchId": "0d35af44-5e59-4fd5-b026-275e67239233",
+  "assets": {
+    "placements.csv": "ca695df1e2dc9622e48ea369dcd05a69049361ba768e3121c08785a40ada7c5d",
+    "netlist.net": "342afcfc4a6dbfad98f48834b6cd0e1708c91e1417a4fa3e5dc7585e7463bcea",
+    "board.obj": "9a3dd1ff10495e95928dee6894c095461794ea72c11dff7867a6792800e99754",
+    "board.mtl": "3ef19d3120d99b98b5192a1b81e7cef4b891a3fab8d71cbb77a804d799ee3bcf"
+  },
+  "original": {
+    "netlist": {
+      "name": "netlist.asc",
+      "path": "original/netlist.net",
+      "sha256": "342afcfc4a6dbfad98f48834b6cd0e1708c91e1417a4fa3e5dc7585e7463bcea"
+    },
+    "placements": {
+      "name": "placements",
+      "path": "original/placements.csv",
+      "sha256": "ca695df1e2dc9622e48ea369dcd05a69049361ba768e3121c08785a40ada7c5d"
+    },
+    "geometry": {
+      "name": "board",
+      "path": "original/geometry.zip",
+      "sha256": "a8736d405228950d741483164b0791e45613d6eb4a51c7dea53bf5076de98eed"
+    }
+  }
+}

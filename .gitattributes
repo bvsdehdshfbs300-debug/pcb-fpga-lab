@@ -1,0 +1,7 @@
+# PCB exports, evidence and release manifests are hashed byte for byte.
+# Preserve repository bytes on Windows, macOS and Linux.
+* -text
+*.png binary
+*.mp4 binary
+*.zip binary
+*.exe binary

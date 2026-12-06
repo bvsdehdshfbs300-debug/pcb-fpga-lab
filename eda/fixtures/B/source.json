@@ -1,0 +1,57 @@
+{
+  "boardId": "fpga-lab-01",
+  "revision": "B",
+  "source": "原创教学参考夹具（程序生成的 PADS 网表、坐标和 OBJ）",
+  "exporterVersion": "lab-fixture 1.0",
+  "batchId": "fixture-01-B",
+  "width": 76,
+  "height": 48,
+  "placementUnit": "mm",
+  "fiducials": [
+    {
+      "ref": "F1",
+      "target": [
+        3,
+        3
+      ]
+    },
+    {
+      "ref": "F2",
+      "target": [
+        73,
+        3
+      ]
+    },
+    {
+      "ref": "F3",
+      "target": [
+        3,
+        45
+      ]
+    },
+    {
+      "ref": "F4",
+      "target": [
+        73,
+        45
+      ]
+    }
+  ],
+  "modelRefs": [
+    "U1",
+    "SW1",
+    "SW2",
+    "D1",
+    "D2",
+    "DS1",
+    "J1",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "F1",
+    "F2",
+    "F3",
+    "F4"
+  ]
+}

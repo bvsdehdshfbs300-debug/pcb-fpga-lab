@@ -1,0 +1,118 @@
+{
+  "revisions": [
+    {
+      "revision": "A",
+      "batchId": "9380b099-8a6e-46d8-a04f-c71b8ce423e7",
+      "exporter": "EasyEDA Pro 4.1.126",
+      "boardId": "fpga-lab-01",
+      "nativeFiles": 4,
+      "components": 15,
+      "nets": 18,
+      "padEndpoints": 44,
+      "tracks": 279,
+      "vias": 43,
+      "calibrationErrorsMm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mirrored": false,
+      "glbBytes": 727600,
+      "hashes": {
+        "bindings.json": "f76729db0b97fccb0139b16a95424a47a21f9986872fad073be93383651a5241",
+        "raw/placements.csv": "ca695df1e2dc9622e48ea369dcd05a69049361ba768e3121c08785a40ada7c5d",
+        "raw/netlist.net": "3b194222bbc85facd4383b21db787458bf4e42323c5637b481cb98d43e49651c",
+        "raw/board.obj": "f41f8ec90556abf207d20e9f1561a82b47c7997948832f59a5046ce59505e37f",
+        "board.glb": "e3991e6640a25ca213b163462792c22a86eb3f478b591e3e610ff1859ee2e317"
+      },
+      "leds": {
+        "D1": {
+          "pin": "A",
+          "net": "LED1_ANODE",
+          "boundNet": "LED_OUT",
+          "port": "led_o",
+          "bit": 0,
+          "activeLow": false,
+          "role": "value",
+          "via": [
+            "R1"
+          ],
+          "netlistLine": 56
+        },
+        "D2": {
+          "pin": "A",
+          "net": "LED2_ANODE",
+          "boundNet": "LED_SPARE",
+          "port": "spare_o",
+          "bit": 0,
+          "activeLow": false,
+          "role": "value",
+          "via": [
+            "R2"
+          ],
+          "netlistLine": 58
+        }
+      }
+    },
+    {
+      "revision": "B",
+      "batchId": "0d35af44-5e59-4fd5-b026-275e67239233",
+      "exporter": "EasyEDA Pro 4.1.126",
+      "boardId": "fpga-lab-01",
+      "nativeFiles": 4,
+      "components": 15,
+      "nets": 18,
+      "padEndpoints": 44,
+      "tracks": 273,
+      "vias": 41,
+      "calibrationErrorsMm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mirrored": false,
+      "glbBytes": 713488,
+      "hashes": {
+        "bindings.json": "f76729db0b97fccb0139b16a95424a47a21f9986872fad073be93383651a5241",
+        "raw/placements.csv": "ca695df1e2dc9622e48ea369dcd05a69049361ba768e3121c08785a40ada7c5d",
+        "raw/netlist.net": "342afcfc4a6dbfad98f48834b6cd0e1708c91e1417a4fa3e5dc7585e7463bcea",
+        "raw/board.obj": "9a3dd1ff10495e95928dee6894c095461794ea72c11dff7867a6792800e99754",
+        "board.glb": "8c0c4fcfd5a17aa373e17c84a96397e9c8a34b33b0e79c1e1d3e3a9eeab955ff"
+      },
+      "leds": {
+        "D1": {
+          "pin": "A",
+          "net": "LED1_ANODE",
+          "boundNet": "LED_SPARE",
+          "port": "spare_o",
+          "bit": 0,
+          "activeLow": false,
+          "role": "value",
+          "via": [
+            "R1"
+          ],
+          "netlistLine": 56
+        },
+        "D2": {
+          "pin": "A",
+          "net": "LED2_ANODE",
+          "boundNet": "LED_OUT",
+          "port": "led_o",
+          "bit": 0,
+          "activeLow": false,
+          "role": "value",
+          "via": [
+            "R2"
+          ],
+          "netlistLine": 58
+        }
+      }
+    }
+  ],
+  "changedNets": [
+    "LED_OUT",
+    "LED_SPARE"
+  ]
+}

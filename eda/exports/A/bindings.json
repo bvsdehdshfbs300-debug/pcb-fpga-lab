@@ -1,0 +1,186 @@
+{
+  "ports": {
+    "clk_i": {
+      "direction": "input",
+      "width": 1,
+      "nets": [
+        "CLK"
+      ]
+    },
+    "rst_i": {
+      "direction": "input",
+      "width": 1,
+      "nets": [
+        "RESET"
+      ]
+    },
+    "key_i": {
+      "direction": "input",
+      "width": 1,
+      "nets": [
+        "KEY_IN"
+      ]
+    },
+    "sw_i": {
+      "direction": "input",
+      "width": 1,
+      "nets": [
+        "SW_IN"
+      ]
+    },
+    "led_o": {
+      "direction": "output",
+      "width": 1,
+      "nets": [
+        "LED_OUT"
+      ]
+    },
+    "spare_o": {
+      "direction": "output",
+      "width": 1,
+      "nets": [
+        "LED_SPARE"
+      ]
+    },
+    "seg_o": {
+      "direction": "output",
+      "width": 7,
+      "nets": [
+        "SEG_A",
+        "SEG_B",
+        "SEG_C",
+        "SEG_D",
+        "SEG_E",
+        "SEG_F",
+        "SEG_G"
+      ]
+    },
+    "digit_o": {
+      "direction": "output",
+      "width": 1,
+      "nets": [
+        "DIGIT_EN"
+      ]
+    }
+  },
+  "components": {
+    "U1": {
+      "kind": "fpga"
+    },
+    "SW1": {
+      "kind": "button",
+      "signalPins": {
+        "1": {
+          "role": "value",
+          "activeLow": false
+        }
+      }
+    },
+    "SW2": {
+      "kind": "dip",
+      "signalPins": {
+        "1": {
+          "role": "value",
+          "activeLow": false
+        }
+      }
+    },
+    "D1": {
+      "kind": "led",
+      "signalPins": {
+        "A": {
+          "role": "value",
+          "activeLow": false
+        }
+      }
+    },
+    "D2": {
+      "kind": "led",
+      "signalPins": {
+        "A": {
+          "role": "value",
+          "activeLow": false
+        }
+      }
+    },
+    "DS1": {
+      "kind": "sevenseg",
+      "signalPins": {
+        "A": {
+          "role": "a",
+          "activeLow": false
+        },
+        "B": {
+          "role": "b",
+          "activeLow": false
+        },
+        "C": {
+          "role": "c",
+          "activeLow": false
+        },
+        "D": {
+          "role": "d",
+          "activeLow": false
+        },
+        "E": {
+          "role": "e",
+          "activeLow": false
+        },
+        "F": {
+          "role": "f",
+          "activeLow": false
+        },
+        "G": {
+          "role": "g",
+          "activeLow": false
+        },
+        "EN": {
+          "role": "digit",
+          "activeLow": false
+        }
+      }
+    },
+    "J1": {
+      "kind": "connector"
+    },
+    "R1": {
+      "kind": "resistor",
+      "seriesPins": [
+        "1",
+        "2"
+      ]
+    },
+    "R2": {
+      "kind": "resistor",
+      "seriesPins": [
+        "1",
+        "2"
+      ]
+    },
+    "R3": {
+      "kind": "resistor"
+    },
+    "R4": {
+      "kind": "resistor"
+    },
+    "F1": {
+      "kind": "fiducial"
+    },
+    "F2": {
+      "kind": "fiducial"
+    },
+    "F3": {
+      "kind": "fiducial"
+    },
+    "F4": {
+      "kind": "fiducial"
+    }
+  },
+  "clock": "clk_i",
+  "reset": "rst_i",
+  "clockEdge": "rising",
+  "buttonReleased": 0,
+  "buttonPressed": 1,
+  "segmentOrder": "abcdefg",
+  "digitEnable": "active-high"
+}

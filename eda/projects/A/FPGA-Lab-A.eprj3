@@ -1,0 +1,58 @@
+{
+  "name": "FPGA-Lab-A",
+  "content": "Original, unmanufactured interactive FPGA teaching board. Revision A",
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "75194d7a84efb5da": {
+        "uuid": "75194d7a84efb5da",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "3d80ed88b8bc76c5": {
+        "uuid": "3d80ed88b8bc76c5",
+        "name": "Schematic1",
+        "board": "75194d7a84efb5da",
+        "source": "",
+        "version": "1796505600000",
+        "updateTime": 1796505600000
+      }
+    },
+    "sheets": {
+      "219b349e2700daf0": {
+        "uuid": "219b349e2700daf0",
+        "title": "P1",
+        "schematic_uuid": "3d80ed88b8bc76c5",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796505600000",
+        "updateTime": 1796505600000
+      }
+    },
+    "pcbs": {
+      "414cdd9e0c494ece": {
+        "uuid": "414cdd9e0c494ece",
+        "title": "PCB1",
+        "board": "75194d7a84efb5da",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796505600000",
+        "updateTime": 1796505600000
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "boards": [],
+  "archive": false,
+  "cbb_project": 0,
+  "block_symbol_attrs_groups": {},
+  "branch_uuid": "",
+  "config": {},
+  "ticket": 1,
+  "g_ticket": 1
+}

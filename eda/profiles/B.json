@@ -1,0 +1,85 @@
+{
+  "boardId": "fpga-lab-01",
+  "revision": "B",
+  "width": 76,
+  "height": 48,
+  "placementUnit": "mm",
+  "fiducials": [
+    {
+      "ref": "F1",
+      "target": [
+        3,
+        3
+      ]
+    },
+    {
+      "ref": "F2",
+      "target": [
+        73,
+        3
+      ]
+    },
+    {
+      "ref": "F3",
+      "target": [
+        3,
+        45
+      ]
+    },
+    {
+      "ref": "F4",
+      "target": [
+        73,
+        45
+      ]
+    }
+  ],
+  "modelRefs": [],
+  "appearance": {
+    "library": "field01-v1",
+    "refs": [
+      "U1",
+      "SW1",
+      "SW2",
+      "D1",
+      "D2",
+      "DS1",
+      "J1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "F1",
+      "F2",
+      "F3",
+      "F4"
+    ],
+    "boardSource": "嘉立创原始 OBJ 板体、焊盘与丝印",
+    "componentSource": "按原始坐标放置的原创参数化器件模型",
+    "materialOverrides": {
+      "mtl2": [
+        0.012,
+        0.13,
+        0.1
+      ]
+    }
+  },
+  "modelMatrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -38,
+    0,
+    24,
+    1
+  ]
+}
