@@ -4,7 +4,7 @@
   "runtime": "Python 3.13.11",
   "path": "仅发布包 runtime 目录",
   "entry": "启动实验台.cmd --port 0",
-  "verified_files": 144,
+  "verified_files": 186,
   "results": [
     {
       "board": "A",
@@ -35,8 +35,8 @@
       "trace_sha256": "bbf52beb317940e6a972787fc8c8f1d73d8ce048508e16226fce14264c69aa9b"
     }
   ],
-  "release_sha256": "51f5bc890fd85824a92d366e509bcb17fad3adfc96f20be4f70f628184b730d1",
-  "repacked_sha256": "51f5bc890fd85824a92d366e509bcb17fad3adfc96f20be4f70f628184b730d1",
+  "release_sha256": "de0b3454a53e2d3305c38beea6e7e79eddb699f92ec50bcf83c8999b6c507058",
+  "repacked_sha256": "de0b3454a53e2d3305c38beea6e7e79eddb699f92ec50bcf83c8999b6c507058",
   "offline_repack_content_identical": true,
   "byte_identical_zip": true
 }
