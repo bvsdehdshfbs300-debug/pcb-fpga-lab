@@ -70,7 +70,7 @@ class Lab:
         with self.lock:
             if key not in self.boards and (len(self.boards) >= 16 or
                     sum(map(len, self.boards.values())) + len(data) > 96 * 1024**2):
-                raise HttpError(409, "已到本地导入缓存上限，重启实验台可清空缓存")
+                raise HttpError(409, "已到本地导入缓存上限，重启联调台可清空缓存")
             self.boards[key] = data
         return dict(package, id=key, modelUrl=f"/api/boards/{key}/model.glb")
 
@@ -98,7 +98,7 @@ class Lab:
         try:
             with self.lock:
                 if len(self.sessions) + self.opening >= 12:
-                    raise HttpError(429, "会话已满，关闭空闲实验后重试")
+                    raise HttpError(429, "会话已满，关闭空闲会话后重试")
                 self.opening += 1
             try:
                 model = Session(design=design, rtl=source, board_hash=sha(data), bindings_hash=binding_hash)
@@ -195,7 +195,7 @@ class Handler(BaseHTTPRequestHandler):
         origin = self.headers.get("Origin")
         if self.command != "GET" and ((origin and origin != "http://" + self.headers["Host"])
                                       or self.headers.get("Sec-Fetch-Site") == "cross-site"):
-            raise HttpError(403, "仅接受当前实验台发起的请求")
+            raise HttpError(403, "仅接受当前联调台发起的请求")
         path = urlsplit(self.path).path.strip("/")
         parts = path.split("/")
         method, lab = self.command, self.server.lab
@@ -210,7 +210,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "api/compare" and method == "POST":
             request = self.body()
             if not lab.build_slot.acquire(blocking=False):
-                raise HttpError(429, "其他实验正在准备模型，请稍后重试")
+                raise HttpError(429, "其他会话正在准备模型，请稍后重试")
             try:
                 boards = {}
                 for revision in BUILTINS:
@@ -220,7 +220,7 @@ class Handler(BaseHTTPRequestHandler):
             finally:
                 lab.build_slot.release()
         if path == "api/catalog" and method == "GET":
-            return self.send({"boards": [{"id": r, "label": f"教学板 {r}", "revision": r} for r in BUILTINS],
+            return self.send({"boards": [{"id": r, "label": f"参考板 {r}", "revision": r} for r in BUILTINS],
                               "designs": [dict(d, label=d["title"]) for d in list_designs()],
                               "defaultBoard": "A", "defaultDesign": "logic"})
         if parts[:2] == ["api", "designs"] and len(parts) == 4 and parts[3] == "rtl" and method == "GET":
@@ -312,7 +312,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="画完就跑 · 本地 PCB / FPGA 实验台")
+    parser = argparse.ArgumentParser(description="画完就跑 · 本地 PCB / RTL 联调台")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--open", action="store_true", help="启动后在浏览器打开")
     args = parser.parse_args()

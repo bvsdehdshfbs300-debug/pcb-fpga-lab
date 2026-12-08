@@ -1,5 +1,6 @@
 import { Stage, level } from './stage.js';
 import { Waves, fmt } from './waves.js';
+import { revisionDiff } from './revision-diff.js';
 
 const $ = (s) => document.querySelector(s);
 const node = (tag, text, cls) => {
@@ -113,7 +114,7 @@ function renderControls() {
   $('#signals').disabled = !ready;
   for (const id of ['play', 'step', 'reset', 'replay', 'export'])
     $('#' + id).disabled = !ready || (past && ['step'].includes(id));
-  for (const id of ['settings', 'import', 'design']) $('#' + id).disabled = locked;
+  for (const id of ['settings', 'import', 'archive-open', 'revision-diff', 'design']) $('#' + id).disabled = locked;
   for (const e of $('#revisions').children) e.disabled = locked;
   for (const e of $('#inputs').querySelectorAll('button')) e.disabled = !ready || past;
   $('#live').className = 'live ' + (playing ? 'on' : 'off');
@@ -293,6 +294,7 @@ function renderBoard() {
   renderRevisions();
 }
 function renderRevisions() {
+  if (pkg) $('#project-name').textContent = pkg.manifest.boardId + '  /  REV ' + pkg.manifest.revision;
   const el = $('#revisions');
   el.replaceChildren();
   for (const item of catalog.boards) {
@@ -509,7 +511,7 @@ function render() {
     inspection(values);
     lastFrame = sigKey;
   }
-  waves.update(history, keys, pkg.bindings.ports, signal, idx);
+  waves.update(history, keys, state?.signal_widths || {}, signal, idx);
   if (state) {
     const tick = history[idx]?.tick ?? state.tick;
     $('#stage-time').textContent = 't = ' + tick + ' tick';
@@ -829,13 +831,13 @@ async function configure(importing) {
     }
   };
 }
-function exportFiles() {
+function exportFiles(openOnly = false) {
   setPlaying(false);
-  const token = showDialog('实验记录');
+  const token = showDialog(openOnly ? '打开联调存档' : '运行记录与存档');
   const host = node('div', null, 'modal-inner');
   const list = node('div', null, 'export-list');
-  for (const [key, label, file] of [
-    ['archive', '保存完整实验 ZIP', state.design + '.fpga-lab.zip'],
+  if (!openOnly) for (const [key, label, file] of [
+    ['archive', '保存完整存档 ZIP', state.design + '.fpga-lab.zip'],
     ['record', '运行记录 JSON', 'run.json'],
     ['vcd', '波形 VCD', 'trace.vcd'],
   ]) {
@@ -844,12 +846,12 @@ function exportFiles() {
     a.download = file;
     list.append(a);
   }
-  host.append(list);
-  const label = node('label', '打开实验存档 ZIP 或当前工程的 run.json', 'field'),
+  if (!openOnly) host.append(list);
+  const label = node('label', openOnly ? '选择完整存档 ZIP' : '打开存档 ZIP 或当前工程的 run.json', 'field'),
     file = node('input'),
     feedback = node('p');
   file.type = 'file';
-  file.accept = '.json,.zip';
+  file.accept = openOnly ? '.zip' : '.json,.zip';
   label.append(file);
   host.append(label, feedback);
   $('#modal-body').append(host);
@@ -879,7 +881,7 @@ function exportFiles() {
               record.events, false, s => ['trace_sha256','board_hash','bindings_hash','rtl_hash']
                 .every(k => s[k] === record[k]));
             $('#modal').close();
-            message('实验已恢复，重算波形与存档的 SHA-256 一致。');
+            message('存档已恢复，重算波形与存档的 SHA-256 一致。');
           } catch (error) {
             feedback.textContent = errorText(error);
             restore.disabled = false;
@@ -1002,7 +1004,7 @@ function compareBoards() {
     select.append(o);
   }
   select.value = designId || 'logic';
-  const heading = node('label', '内置实验', 'field');
+  const heading = node('label', '示例设计', 'field');
   heading.append(select);
   host.append(heading);
   const result = node('div');
@@ -1158,7 +1160,23 @@ function compareBoards() {
   run();
 }
 $('#compare').onclick = compareBoards;
-$('#export').onclick = exportFiles;
+$('#revision-diff').onclick = () => {
+  setPlaying(false);
+  showDialog('板卡修订对比');
+  revisionDiff($('#modal-body'), pkg, api, node);
+};
+$('#export').onclick = () => exportFiles();
+$('#archive-open').onclick = () => exportFiles(true);
+$('#about').onclick = () => {
+  showDialog('关于画完就跑');
+  const info = node('div', null, 'modal-inner');
+  const site = node('a', '地瓜丸 FPGA 教学平台', 'about-link');
+  site.href = 'https://dgwfpga.cn/';
+  site.target = '_blank';
+  site.rel = 'noopener noreferrer';
+  info.append(node('h3', '嘉立创 × 地瓜丸'), node('p', '画完就跑是地瓜丸 FPGA 教学平台的衍生工具。导入嘉立创 EDA 板卡包，用本地 RTL 仿真核对引脚、网络和器件响应。'), site);
+  $('#modal-body').append(info);
+};
 $('#settings').onclick = () => configure(false);
 $('#import').onclick = () => configure(true);
 $('#part-list').onchange = (e) => selectPart(e.target.value, true);

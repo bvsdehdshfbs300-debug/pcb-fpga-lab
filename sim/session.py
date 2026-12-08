@@ -180,7 +180,7 @@ class Session:
     def snapshot(self):
         return {**self.record(), "seq": self.seq, "values": dict(self.history[-1]["values"]),
                 "history": list(self.history), "history_start": self.history[0]["tick"],
-                "encoding": "two-state"}
+                "encoding": "two-state", "signal_widths": SIGNALS}
 
     def vcd(self):
         ids = {name: chr(33 + idx) for idx, name in enumerate(SIGNALS)}

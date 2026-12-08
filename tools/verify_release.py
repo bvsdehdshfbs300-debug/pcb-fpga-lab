@@ -37,7 +37,7 @@ def smoke(archive, workspace):
     version = subprocess.check_output([runtime, "--version"], env=environment, text=True).strip()
     if version != "Python 3.13.11":
         raise ValueError(f"嵌入运行时版本异常：{version}")
-    process = subprocess.Popen([system / "cmd.exe", "/d", "/c", "启动实验台.cmd", "--port", "0"],
+    process = subprocess.Popen([system / "cmd.exe", "/d", "/c", "启动联调台.cmd", "--port", "0"],
                                cwd=install, env=environment, stdout=subprocess.PIPE,
                                stderr=subprocess.DEVNULL, creationflags=subprocess.CREATE_NO_WINDOW)
     replies = queue.Queue()
@@ -98,7 +98,7 @@ def smoke(archive, workspace):
             raise AssertionError("离线重打包文件清单或内容发生变化")
     return {"scope": "同一台 Windows 主机，全新临时目录、配置与 TEMP；非独立 Windows 安装",
             "os": platform.platform(), "runtime": version, "path": "仅发布包 runtime 目录",
-            "entry": "启动实验台.cmd --port 0", "verified_files": count, "results": results,
+            "entry": "启动联调台.cmd --port 0", "verified_files": count, "results": results,
             "release_sha256": original_hash, "repacked_sha256": rebuilt_hash,
             "offline_repack_content_identical": True, "byte_identical_zip": original_hash == rebuilt_hash}
 

@@ -3,8 +3,8 @@
   "os": "Windows-11-10.0.22631-SP0",
   "runtime": "Python 3.13.11",
   "path": "仅发布包 runtime 目录",
-  "entry": "启动实验台.cmd --port 0",
-  "verified_files": 186,
+  "entry": "启动联调台.cmd --port 0",
+  "verified_files": 191,
   "results": [
     {
       "board": "A",
@@ -35,8 +35,8 @@
       "trace_sha256": "bbf52beb317940e6a972787fc8c8f1d73d8ce048508e16226fce14264c69aa9b"
     }
   ],
-  "release_sha256": "3e5f2d4ccc04d16c74e583510ce998f3560b2e31060b85ef18956346032957b6",
-  "repacked_sha256": "3e5f2d4ccc04d16c74e583510ce998f3560b2e31060b85ef18956346032957b6",
+  "release_sha256": "cd75c976311251f360de0a62e46cac8eac7aab38488a3b00889b8bc6e22cc99e",
+  "repacked_sha256": "cd75c976311251f360de0a62e46cac8eac7aab38488a3b00889b8bc6e22cc99e",
   "offline_repack_content_identical": true,
   "byte_identical_zip": true
 }

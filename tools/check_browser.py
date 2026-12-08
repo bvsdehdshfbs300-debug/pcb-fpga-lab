@@ -41,6 +41,33 @@ def check(url, dest, channel):
             page.locator("#play").click()
             page.locator("#reset").click()
             wait("document.querySelector('#stage-time').textContent==='t = 0 tick'")
+            assert page.locator("#about").inner_text().split() == ["嘉立创", "×", "地瓜丸"]
+            assert page.locator("#about img").evaluate_all("imgs => imgs.every(i => i.complete && i.naturalWidth > 0)")
+            page.locator("#about").click()
+            assert page.locator("dialog a.about-link").get_attribute("href") == "https://dgwfpga.cn/"
+            page.locator("dialog .modal-head button").click()
+            page.locator("#archive-open").click()
+            assert page.locator("dialog input[type=file]").get_attribute("accept") == ".zip"
+            page.locator("dialog .modal-head button").click()
+            page.locator("#revision-diff").click()
+            uploads = page.locator("dialog .revision-file input")
+            board_dir = ROOT / "examples/boards"
+            uploads.nth(0).set_input_files(board_dir / "A.board.zip")
+            uploads.nth(1).set_input_files(board_dir / "B.board.zip")
+            page.get_by_text("2 个网络发生变化", exact=True).wait_for()
+            diff = page.locator("dialog details").filter(has_text="LED_OUT")
+            diff.locator("summary").click()
+            assert "移出 R1.1" in diff.inner_text() and "接入 R2.1" in diff.inner_text()
+            wait("Array.from(document.querySelectorAll('.revision-diff pre')).length===2 && Array.from(document.querySelectorAll('.revision-diff pre')).every(e=>e.textContent.includes('*SIGNAL* LED_OUT'))")
+            assert 'R1.1' in diff.locator("pre").first.inner_text() and 'R2.1' in diff.locator("pre").last.inner_text()
+            page.screenshot(path=dest/'revision-diff.png')
+            uploads.nth(1).set_input_files(board_dir / "A.board.zip")
+            page.get_by_text("两版网络与引脚连接相同", exact=True).wait_for()
+            uploads.nth(1).set_input_files(board_dir / "errors/missing-network.board.zip")
+            wait("document.querySelectorAll('.revision-file small')[1].textContent.includes('LED_OUT_MISSING')")
+            assert page.locator("dialog .revision-diff details").count() == 0
+            page.locator("dialog .modal-head button").click()
+            report["tests"].append("双品牌图标、存档入口、用户板卡修订对比、原始引脚定位、相同版本与坏包校验通过")
             page.evaluate("""() => {
               window.timing = []; let started, goal;
               const d=document.querySelector('.hotspot[title="D1"]');
@@ -223,7 +250,7 @@ def check(url, dest, channel):
             saved = read_open_record()
             with tempfile.TemporaryDirectory(prefix='pcb-qa-archive-') as scratch:
                 with page.expect_download() as event:
-                    page.get_by_role('link',name='保存完整实验 ZIP').click()
+                    page.get_by_role('link',name='保存完整存档 ZIP').click()
                 archive=Path(scratch)/'edited.fpga-lab.zip'
                 event.value.save_as(archive)
                 assert archive.stat().st_size>0

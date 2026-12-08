@@ -16,7 +16,7 @@ PYTHON_URL = "https://www.python.org/ftp/python/3.13.11/" + PYTHON
 PYTHON_HASH = "1ec066fb61ba5e8c73e29e048cd07c26850f74585e3a116005135b31b8004890"
 RUNTIME_HASH = "1a33d1cd8ce738efef77f44b668407ecaa72e2ccf5f24da40b3c74b4c7cf5ec3"
 MANIFEST = "release-manifest.json"
-ROOT_FILES = ("README.md", "启动实验台.cmd", "lab.py")
+ROOT_FILES = ("README.md", "启动联调台.cmd", "启动实验台.cmd", "lab.py")
 CONTENT = ("boardpack", "docs", "eda", "examples", "sim", "tests", "tools", "web")
 EVIDENCE = ("out/regression", "out/batch", "out/windows-native-smoke.json")
 

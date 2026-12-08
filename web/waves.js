@@ -17,7 +17,7 @@ export class Waves {
     this.labels = document.querySelector('#signal-names');
     this.history = [];
     this.keys = [];
-    this.ports = {};
+    this.widths = {};
     this.active = '';
     this.index = -1;
     this.span = 64;
@@ -89,10 +89,10 @@ export class Waves {
     this.observer = new ResizeObserver(() => this.draw());
     this.observer.observe(this.plot);
   }
-  update(history, keys, ports, active, index) {
+  update(history, keys, widths, active, index) {
     this.history = history;
     this.keys = keys;
-    this.ports = ports;
+    this.widths = widths;
     this.active = active;
     this.index = index;
     const was = this.labels.dataset.signature,
@@ -155,9 +155,9 @@ export class Waves {
       stride = ([1, 2, 5, 10].find((n) => n * magnitude >= wanted) || 10) * magnitude;
     for (let t = Math.ceil(this.start / stride) * stride; t < this.stop; t += stride) {
       const x = Math.round(toX(t)) + 0.5;
-      ctx.fillStyle = '#708078';
+      ctx.fillStyle = '#acb6c9';
       ctx.fillText(t + '', x + 4, 11);
-      ctx.strokeStyle = '#dce3da';
+      ctx.strokeStyle = '#343746';
       ctx.beginPath();
       ctx.moveTo(x, header - 4);
       ctx.lineTo(x, h);
@@ -167,19 +167,20 @@ export class Waves {
     this.keys.forEach((k, r) => {
       const y = header + r * row,
         active = k === this.active;
-      ctx.strokeStyle = '#e4e8e0';
+      ctx.strokeStyle = '#2d3140';
       ctx.beginPath();
       ctx.moveTo(0, y + 0.5);
       ctx.lineTo(w, y + 0.5);
       ctx.stroke();
       if (active) {
-        ctx.fillStyle = '#cee6c333';
+        ctx.fillStyle = '#4da6ff1b';
         ctx.fillRect(0, y, w, row);
       }
-      const isBus =
-        (this.ports[k]?.width || 1) > 1 ||
-        this.history.some((s) => numeric(s.values?.[k]) && Number(s.values[k]) > 1);
-      const stroke = active ? '#15613d' : isBus ? '#4d7791' : '#609277';
+      const isBus = this.widths[k] > 1;
+      let stroke = '#b1bfea';
+      if (k === 'clk_i') stroke = '#66ccff';
+      else if (k === 'led_o' || k === 'spare_o') stroke = '#ffcc44';
+      else if (isBus) stroke = '#88ff88';
       let prev = null,
         prevY = null;
       for (let i = first; i < this.history.length; i++) {
@@ -189,7 +190,7 @@ export class Waves {
         if (x0 > w) break;
         const x1 = toX(this.history[i + 1]?.tick ?? sample.tick),
           ys = y + (Number(v) ? 6 : 19);
-        ctx.strokeStyle = numeric(v) ? stroke : '#939c93';
+        ctx.strokeStyle = numeric(v) ? stroke : '#a2a4af';
         ctx.lineWidth = active ? 1.8 : 1.3;
         ctx.beginPath();
         if (isBus || !numeric(v)) {
@@ -224,14 +225,14 @@ export class Waves {
     const point = this.history[this.index];
     if (point) {
       const x = Math.max(1, Math.min(w - 1, toX(point.tick)));
-      ctx.strokeStyle = '#b47e32';
+      ctx.strokeStyle = '#f0af5c';
       ctx.setLineDash([3, 3]);
       ctx.beginPath();
       ctx.moveTo(x, header - 3);
       ctx.lineTo(x, h);
       ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillStyle = '#bc883b';
+      ctx.fillStyle = '#ffcc81';
       ctx.beginPath();
       ctx.moveTo(x - 4, header - 7);
       ctx.lineTo(x + 4, header - 7);

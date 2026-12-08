@@ -3,39 +3,40 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f1f3ef" />
-    <title>画完就跑 · FPGA 虚拟实验台</title>
-    <link rel="icon" href="data:," />
+    <meta name="theme-color" content="#1a1a1e" />
+    <title>画完就跑 · PCB / RTL 联调台｜嘉立创 × 地瓜丸</title>
+    <link rel="icon" type="image/png" href="./mascot.png" />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
     <header class="mast">
-      <div class="brand">
-        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>画完就跑</strong
-        ><span class="brand-sub">FPGA 虚拟实验台</span>
-      </div>
+      <button type="button" class="brand" id="about" aria-label="嘉立创 × 地瓜丸，关于画完就跑">
+        <img class="jlc-icon" src="./jlc.ico" width="29" height="29" alt="" /><strong class="jlc">嘉立创</strong><span class="times">×</span>
+        <img src="./mascot.png" width="34" height="34" alt="" /><strong>地瓜丸</strong>
+      </button>
       <div class="head-actions">
-        <span class="local"><i></i> 本地工作台</span
-        ><button id="import" class="primary"><span aria-hidden="true">＋</span> 导入板卡</button>
+        <button id="archive-open">打开存档</button>
+        <button id="import" class="primary"><span aria-hidden="true">＋</span> 导入板卡包</button>
       </div>
     </header>
     <main>
       <div class="title-row">
-        <div>
-          <div class="kicker"><i></i> BOARD WORKBENCH</div>
-          <h1>板卡工作台</h1>
+        <div class="project-title">
+          <h1>画完就跑 <small>PCB / RTL 联调台</small></h1>
+          <p id="project-name">正在打开板卡…</p>
         </div>
         <div class="run-meta"><span id="engine">正在连接</span><code id="run-id"></code></div>
       </div>
-      <section class="toolbar" aria-label="实验设置和运行控制">
+      <section class="toolbar" aria-label="设计选择和仿真控制">
         <label class="design-label"
-          >实验
+          >RTL 设计
           <select id="design"></select></label
         ><span class="sep"></span>
         <div class="rev-wrap">
           <span>板卡</span>
           <div class="segment" id="revisions" aria-label="板卡版本"></div>
-          <button id="compare" title="用同一组输入比较内置 A/B 板卡">改线对照</button>
+          <button id="revision-diff">修订对比</button>
+          <button id="compare" title="用同一组输入运行内置 A/B 改线对照">A/B 示例</button>
         </div>
         <div class="tools-right">
           <button id="play" class="dark">▶ 运行</button><button id="step">单步</button
@@ -127,7 +128,7 @@
         <div id="import-stage"></div>
         <div id="package-info"></div>
         <label class="field"
-          >实验 RTL
+          >RTL 设计
           <select id="config-design"></select
         ></label>
         <details id="rtl-details">

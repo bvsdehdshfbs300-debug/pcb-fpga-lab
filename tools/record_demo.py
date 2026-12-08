@@ -97,6 +97,15 @@ def record(url, target, still, schematic):
             caption('B 版保留同一份 RTL 与输入记录；按下同一个 SW1，现在亮的是 D2。')
             hold(1);press();wait("document.querySelector('.hotspot[title=D2]').dataset.level==='1'")
             hold(4);page.mouse.up();focus('D2');hold(1)
+            page.locator('#revision-diff').click()
+            upload = page.locator('dialog .revision-file input')
+            upload.nth(0).set_input_files(ROOT / 'examples/boards/A.board.zip')
+            upload.nth(1).set_input_files(ROOT / 'examples/boards/B.board.zip')
+            row = page.locator('.revision-diff details').filter(has_text='LED_OUT')
+            row.locator('summary').click()
+            wait("document.querySelectorAll('.revision-diff pre').length===2 && Array.from(document.querySelectorAll('.revision-diff pre')).every(p=>p.textContent.includes('LED_OUT'))")
+            caption('修订对比逐个检查网络。LED_OUT 从 R1.1 换到 R2.1，两版网表的原始行就在下方。')
+            hold(6);popup_close()
             page.locator('#compare').click()
             wait("document.querySelectorAll('.compare-card').length===2",timeout=120000)
             caption('同一个采样时刻，A 版的 D1 亮，B 版的 D2 亮。表格中的每一行都来自两版实际重放。')
@@ -142,7 +151,7 @@ def record(url, target, still, schematic):
         path=video.path()
         subtitle_file(work,captions,captions[0][0])
         args=["ffmpeg","-hide_banner","-loglevel","error","-y","-ss",str(captions[0][0]),"-i",str(path),
-              "-t",str(duration),"-vf",f"pad={WIDTH}:{HEIGHT+BAND}:0:0:color=0x193528,ass=captions.ass",
+              "-t",str(duration),"-vf",f"pad={WIDTH}:{HEIGHT+BAND}:0:0:color=0x1e1e28,ass=captions.ass",
               "-an","-c:v","libx264","-preset","veryfast","-crf","19","-pix_fmt","yuv420p",
               "-movflags","+faststart",str(target.resolve())]
         subprocess.run(args,cwd=work,check=True)
